@@ -107,11 +107,14 @@ test.describe('Portfolio Website E2E & Responsive Tests', () => {
     await page.waitForTimeout(4000);
 
     const viewWorkBtn = page.locator('#btn-view-work');
-    const capCardHeader = page.locator('.capabilities-card-header');
-    
     const btnBox = await viewWorkBtn.boundingBox();
-    const headerBox = await capCardHeader.boundingBox();
-    expect(headerBox.y).toBeGreaterThan(btnBox.y);
+    const taglineBox = await page.locator('.hero-tagline').boundingBox();
+
+    // Buttons are docked at the bottom of the first screen, below the tagline.
+    // The capabilities card is hidden here; the same list appears under About.
+    expect(btnBox.y).toBeGreaterThan(taglineBox.y + taglineBox.height);
+    expect(btnBox.y + btnBox.height).toBeLessThanOrEqual(800);
+    await expect(page.locator('.capabilities-card')).toBeHidden();
 
     // 3. Laptop breakpoint (1440px)
     await page.setViewportSize({ width: 1440, height: 900 });

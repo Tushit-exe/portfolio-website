@@ -23,6 +23,19 @@ const heroScrollContainer = document.getElementById('hero-scroll-container');
 const canvas = document.getElementById('hero-canvas');
 const ctx = canvas.getContext('2d');
 
+// Phones get a cropped, bottom-anchored portrait (see renderFrame)
+const isMobileViewport = () => window.innerWidth <= 767;
+
+// Size of the hero drawing area. On phones the hero is sized in svh, which stays
+// constant while the address bar shows/hides; window.innerHeight does not.
+function getHeroSize() {
+  const viewport = document.getElementById('hero-viewport');
+  if (isMobileViewport() && viewport) {
+    return { width: viewport.clientWidth, height: viewport.clientHeight };
+  }
+  return { width: window.innerWidth, height: window.innerHeight };
+}
+
 // State Variables
 const loadedImages = [];
 let currentProgressIndex = 0;
@@ -59,7 +72,10 @@ function getFrameFilename(index) {
  */
 function preloadAllFrames() {
   return new Promise((resolve) => {
-    const CRITICAL_FRAME_COUNT = Math.min(16, TOTAL_FRAMES);
+    // Phones scrub a much shorter hero, so every other frame is enough there and
+    // halves the download. getClosestLoadedFrame() covers the skipped ones.
+    const frameStep = isMobileViewport() ? 2 : 1;
+    const CRITICAL_FRAME_COUNT = Math.min(isMobileViewport() ? 6 : 16, TOTAL_FRAMES);
     let loadedCount = 0;
     let isResolved = false;
 
@@ -70,7 +86,7 @@ function preloadAllFrames() {
       }
     };
 
-    for (let i = 0; i < TOTAL_FRAMES; i++) {
+    for (let i = 0; i < TOTAL_FRAMES; i += frameStep) {
       const img = new Image();
       img.src = getFrameFilename(i);
       img.onload = () => {
@@ -135,11 +151,21 @@ function initCoreEngine() {
         const targetEl = document.querySelector(targetId);
         if (targetEl) {
           e.preventDefault();
-          targetEl.scrollIntoView({ behavior: 'smooth' });
+          scrollToTarget(targetId, targetEl);
         }
       }
     });
   });
+}
+
+// The hero is pinned while it scrubs, so scrollIntoView() on it lands at the end of
+// the sequence rather than the top of the page.
+function scrollToTarget(id, el) {
+  if (id === '#hero-viewport') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    el.scrollIntoView({ behavior: 'smooth' });
+  }
 }
 
 /**
@@ -172,15 +198,14 @@ function initPreloader() {
     preloadAllFrames().then(() => {
       resizeCanvas();
       renderFrame(0);
-      updateHeroOverlaySpacing();
-      onScroll();
+        onScroll();
     });
     return;
   }
 
   document.body.style.overflow = 'hidden';
 
-  const languages = [
+  const allLanguages = [
     "Hello",      // English
     "Hola",       // Spanish
     "Bonjour",    // French
@@ -189,13 +214,22 @@ function initPreloader() {
     "こんにちは"    // Japanese
   ];
 
+  // Keep the intro short on phones: English, Hindi, Kannada
+  const languages = isMobileViewport()
+    ? [allLanguages[0], allLanguages[3], allLanguages[4]]
+    : allLanguages;
+
   let currentLanguage = 0;
   const languageDuration = 320; // ms per language animation
   let finished = false;
 
   // Background frame preloading promise
   const criticalAssetsPromise = Promise.all([
-    document.fonts ? document.fonts.ready : Promise.resolve(),
+    // Capped so slow font downloads can't hold the intro open
+    Promise.race([
+      document.fonts ? document.fonts.ready : Promise.resolve(),
+      new Promise((resolve) => setTimeout(resolve, 2500))
+    ]),
     preloadAllFrames()
   ]);
 
@@ -226,7 +260,6 @@ function initPreloader() {
     window.scrollTo(0, 0);
     resizeCanvas();
     renderFrame(0);
-    updateHeroOverlaySpacing();
 
     const canvasWrapper = document.getElementById('hero-canvas-wrapper');
     if (canvasWrapper) canvasWrapper.classList.add('is-loaded');
@@ -252,6 +285,9 @@ function initPreloader() {
         ScrollTrigger.refresh();
       }
     });
+
+    // Phones: same reveal, quicker
+    if (isMobileViewport()) exitTl.timeScale(1.6);
 
     // 2. Preloader content exits first: text slides up 40px & fades out (0.5s, power3.in)
     exitTl.to('.preloader-content', {
@@ -308,8 +344,7 @@ function resizeCanvas() {
   if (!canvas) return;
   
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const width = window.innerWidth;
-  const height = window.innerHeight;
+  const { width, height } = getHeroSize();
 
   canvas.width = width * dpr;
   canvas.height = height * dpr;
@@ -340,7 +375,6 @@ let scrollTriggerRefreshTimeout = null;
 let lastKnownInnerWidth = window.innerWidth;
 function onResize() {
   resizeCanvas();
-  updateHeroOverlaySpacing();
 
   // Mobile browsers fire `resize` when their address bar/toolbar shows or hides
   // while scrolling -- that only changes innerHeight, never innerWidth. Refreshing
@@ -424,8 +458,7 @@ function renderFrame(rawFrameIndex) {
 
   if (!img || !img.complete) return;
 
-  const width = window.innerWidth;
-  const height = window.innerHeight;
+  const { width, height } = getHeroSize();
 
   ctx.clearRect(0, 0, width, height);
 
@@ -440,9 +473,7 @@ function renderFrame(rawFrameIndex) {
   const isUltraWide = width >= 1800;
 
   let scaleMultiplier = 1.12;
-  if (isMobile) {
-    scaleMultiplier = 1.65;
-  } else if (isTablet) {
+  if (isTablet) {
     scaleMultiplier = 1.05;
   } else if (isUltraWide) {
     scaleMultiplier = 1.25;
@@ -459,48 +490,18 @@ function renderFrame(rawFrameIndex) {
   drawX = (width - drawW) / 2;
   drawY = (height - drawH) / 2;
 
+  if (isMobile) {
+    // Fill the lower two thirds edge to edge, anchored to the bottom, so the name
+    // sits above the portrait and the buttons sit on the dark suit.
+    drawH = Math.max(height * 0.66, width / imgAspect);
+    drawW = drawH * imgAspect;
+    drawX = (width - drawW) / 2;
+    drawY = height - drawH;
+  }
+
   ctx.save();
   ctx.drawImage(img, drawX, drawY, drawW, drawH);
   ctx.restore();
-}
-
-// Positions the mobile capabilities card directly beneath the hero portrait image.
-// Read-only: mirrors the same "contain fit" math renderFrame() already uses to know
-// where the portrait's bottom edge lands on screen, then exposes that as a CSS
-// variable so the overlay layout (not the canvas itself) can react to it. Does not
-// change how the hero canvas renders or scrolls.
-function updateHeroOverlaySpacing() {
-  const heroLeftCol = document.querySelector('.hero-left-col');
-  if (!heroLeftCol || !canvas) return;
-
-  const width = window.innerWidth;
-  const height = window.innerHeight;
-
-  // Desktop/tablet layout doesn't use this variable; avoid doing needless work there.
-  if (width >= 768) return;
-
-  const img = getClosestLoadedFrame(Math.round(currentProgressIndex));
-  if (!img || !img.complete) return;
-
-  const imgAspect = img.width / img.height;
-  const viewportAspect = width / height;
-
-  let drawW, drawH, drawY;
-  const scaleMultiplier = 1.65; // matches the mobile branch in renderFrame()
-
-  if (viewportAspect > imgAspect) {
-    drawH = height * scaleMultiplier;
-  } else {
-    drawW = width * scaleMultiplier;
-    drawH = drawW / imgAspect;
-  }
-  drawY = (height - drawH) / 2;
-
-  const portraitBottom = drawY + drawH;
-  const leftColBottom = heroLeftCol.getBoundingClientRect().bottom;
-  const gap = Math.max(24, portraitBottom - leftColBottom + 24);
-
-  document.documentElement.style.setProperty('--capabilities-gap', `${gap}px`);
 }
 
 /* ==========================================================================
@@ -766,55 +767,63 @@ function initCopyEmail() {
   if (!copyBtn) return;
 
   copyBtn.addEventListener('click', () => {
-    const email = 'tushitaudi@gmail.com';
+    const email = 'tushitaudi666@gmail.com';
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(email).then(() => {
-        showToast('Email copied to clipboard! (tushitaudi@gmail.com)', 'success');
+        showToast('Email copied to clipboard! (tushitaudi666@gmail.com)', 'success');
       }).catch(() => {
-        showToast('Direct email: tushitaudi@gmail.com', 'success');
+        showToast('Direct email: tushitaudi666@gmail.com', 'success');
       });
     } else {
-      showToast('Direct email: tushitaudi@gmail.com', 'success');
+      showToast('Direct email: tushitaudi666@gmail.com', 'success');
     }
   });
 }
 
 function initMobileMenu() {
-  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const toggles = document.querySelectorAll('.mobile-menu-toggle');
   const closeBtn = document.getElementById('mobile-menu-close');
   const drawer = document.getElementById('mobile-menu-drawer');
   const drawerLinks = document.querySelectorAll('.mobile-drawer-link, .mobile-drawer-logo');
 
-  if (!toggleBtn || !drawer) return;
+  if (!toggles.length || !drawer) return;
 
-  const openDrawer = () => {
-    drawer.classList.add('is-open');
-    drawer.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  };
+  let lastToggle = null;
 
   const closeDrawer = () => {
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (lastToggle) lastToggle.focus({ preventScroll: true });
   };
 
-  toggleBtn.addEventListener('click', openDrawer);
-  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-
-  drawerLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-      closeDrawer();
-      const href = link.getAttribute('href');
-      if (href && href.startsWith('#')) {
-        e.preventDefault();
-        const targetEl = document.querySelector(href);
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
+  toggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      lastToggle = toggle;
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
     });
   });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+  });
+
+  // Scrolling itself is handled by the shared anchor handler in initCoreEngine()
+  drawerLinks.forEach((link) => link.addEventListener('click', closeDrawer));
+}
+
+// Show the sticky mobile bar once the hero and its own nav have scrolled away
+function initMobileBar() {
+  const bar = document.getElementById('mobile-bar');
+  if (!bar || !heroScrollContainer) return;
+
+  new IntersectionObserver(([entry]) => {
+    bar.classList.toggle('is-visible', !entry.isIntersecting);
+  }).observe(heroScrollContainer);
 }
 
 function initCopyrightYear() {
@@ -840,13 +849,35 @@ function initContactModal() {
     modal.classList.add('is-active');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    document.getElementById('form-name').focus({ preventScroll: true });
   };
 
   const closeModal = () => {
     modal.classList.remove('is-active');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    openBtn.focus({ preventScroll: true });
   };
+
+  // Escape closes; Tab stays inside the dialog
+  modal.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const focusable = [...modal.querySelectorAll('button, input:not([tabindex="-1"]), textarea, a[href]')]
+      .filter((el) => el.offsetParent !== null);
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
 
   openBtn.addEventListener('click', openModal);
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
@@ -907,16 +938,39 @@ function initContactModal() {
       isValid = false;
     }
 
-    if (!isValid) return;
+    if (!isValid) {
+      form.querySelector('.has-error').focus();
+      return;
+    }
 
-    // Direct mailto fallback or simulated instant submission
-    const mailtoUrl = `mailto:tushitaudi@gmail.com?subject=Portfolio%20Inquiry%20from%20${encodeURIComponent(nameInput.value)}&body=${encodeURIComponent(messageInput.value)}`;
-    window.location.href = mailtoUrl;
+    // Hand off to the visitor's email app. The form is deliberately not cleared:
+    // mailto gives no signal that an app opened, so the message must not be lost.
+    const subject = `Portfolio inquiry from ${nameInput.value.trim()}`;
+    window.location.href = `mailto:tushitaudi666@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composeMessage())}`;
 
-    showToast('Message prepared! Email client launched.', 'success');
-    closeModal();
-    form.reset();
+    const handoff = document.getElementById('form-handoff');
+    if (handoff) {
+      handoff.hidden = false;
+      handoff.scrollIntoView({ block: 'nearest' });
+    }
   });
+
+  function composeMessage() {
+    const value = (id) => document.getElementById(id).value.trim();
+    return `${value('form-message')}\n\nFrom: ${value('form-name')}\nReply to: ${value('form-email')}`;
+  }
+
+  const copyBtn = document.getElementById('btn-copy-message');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(composeMessage());
+        showToast('Message copied.', 'success');
+      } catch {
+        showToast('Copy failed. Please select the text instead.', 'error');
+      }
+    });
+  }
 }
 
 function initCookieBanner() {
@@ -928,9 +982,18 @@ function initCookieBanner() {
 
   const cookieChoice = localStorage.getItem('ta_cookie_consent');
   if (!cookieChoice) {
-    setTimeout(() => {
-      banner.classList.add('is-visible');
-    }, 2000);
+    const show = () => banner.classList.add('is-visible');
+    if (isMobileViewport() && heroScrollContainer) {
+      // On phones the banner would cover the hero buttons, so wait until they're gone
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) return;
+        observer.disconnect();
+        show();
+      });
+      observer.observe(heroScrollContainer);
+    } else {
+      setTimeout(show, 2000);
+    }
   }
 
   if (acceptBtn) {
@@ -971,6 +1034,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAnalogClock();
   initProcessTimeline();
   initMobileMenu();
+  initMobileBar();
   initCopyEmail();
   initCopyrightYear();
   initContactModal();
@@ -1343,7 +1407,17 @@ function initAnalogClock() {
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // The dial is rebuilt every frame, so skip the work while it's off screen
+  let isClockVisible = true;
+  new IntersectionObserver(([entry]) => {
+    isClockVisible = entry.isIntersecting;
+  }).observe(container);
+
   function updateClock() {
+    if (!isClockVisible) {
+      requestAnimationFrame(updateClock);
+      return;
+    }
     const timeState = getKolkataTime();
     const moonPhase = calculateMoonPhase(timeState.year, timeState.month, timeState.day);
 
