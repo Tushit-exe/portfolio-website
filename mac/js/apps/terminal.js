@@ -23,7 +23,7 @@ const links = { email: me.email, github: me.github, linkedin: me.linkedin };
 const stamp = (now) => `${now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(' ', ' ')}, ${now.toLocaleTimeString('en-GB')}`;
 
 const doors = {
-  finder: ['Finder', () => open('finder', 'home')], projects: ['Projects', () => open('finder', 'projects')], notes: ['Notes', () => open('notes')], safari: ['Safari', () => open('safari')],
+  finder: ['Finder', () => open('finder', 'home')], projects: ['App Store', () => open('app-store', 'discover')], notes: ['Notes', () => open('notes')], safari: ['Safari', () => open('safari')],
   mail: ['Mail', () => open('mail')], music: ['Music', () => open('music')], settings: ['System Settings', () => open('settings')], about: ['About Me', () => open('about')], cv: null,
   github: ['GitHub', () => newTab(me.github)], linkedin: ['LinkedIn', () => newTab(me.linkedin)], website: ['website', () => open('safari', me.home)],
 };
@@ -33,7 +33,7 @@ const files = { 'about.txt': () => [[me.summary]], 'skills.txt': () => commands.
 const commands = {
   help: { says: 'list available commands', run: () => [h('div', { class: 't-two' }, Object.entries(commands).filter(([, c]) => c.says).flatMap(([name, c]) => [cyan(name), h('span', { text: c.says })]))] },
   whoami: { says: 'who is this guy?', run: () => [[`${me.name} - ${me.role}`]] },
-  projects: { says: 'things I have built', run: () => [...projects.map((p) => [cyan(p.name), dim(` - ${p.kind}`)]), h('div', { class: 't-gap t-dim', text: 'Try `open projects` to browse them in Finder.' })] },
+  projects: { says: 'things I have built', run: () => [...projects.map((p) => [cyan(p.name), dim(` - ${p.kind}`)]), h('div', { class: 't-gap t-dim', text: 'Try `open projects` to see them in the App Store.' })] },
   skills: { says: 'what I work with', run: () => Object.entries(skills).map(([group, names]) => [cyan(`${group}:`), ` ${names.join(', ')}`]) },
   contact: { says: 'how to reach me', run: () => [h('div', { class: 't-two is-contact' }, Object.entries(links).flatMap(([name, where]) => [cyan(name), h('a', { href: name === 'email' ? `mailto:${where}` : where, target: '_blank', rel: 'noopener noreferrer', text: where })]))] },
   open: { says: 'open an app or link, e.g. `open projects`', run: (what) => {

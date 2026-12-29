@@ -49,12 +49,25 @@ const signed = {
   },
 };
 
+// `projects.json?brief` is what the desktop needs of each project as it starts. The whole file loads with the App Store.
+const brief = {
+  name: 'brief',
+  enforce: 'pre',
+  load(id) {
+    if (!id.endsWith('/projects.json?brief')) return null;
+    const file = id.replace('?brief', '');
+    this.addWatchFile(file);
+    const { projects } = JSON.parse(readFileSync(file, 'utf8'));
+    return JSON.stringify(projects.map((p) => ({ id: p.id, name: p.name, kind: p.eyebrow, about: p.line, tags: p.tags ?? [], url: p.url })));
+  },
+};
+
 export default {
   // The page, and the desktop inside its laptop
   build: { rollupOptions: { input: { main: 'index.html', mac: 'mac/index.html' } } },
   // Lets a phone on the same Wi-Fi open `npm run preview -- --host` by the computer's name
   preview: { allowedHosts: ['.local'], headers: liveHeaders },
-  plugins: [signed, {
+  plugins: [brief, signed, {
     name: 'local-api',
     configureServer: (server) => { server.middlewares.use(serveApi); },
     configurePreviewServer: (server) => { server.middlewares.use(serveApi); },

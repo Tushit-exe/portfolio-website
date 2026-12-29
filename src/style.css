@@ -228,8 +228,9 @@ p {
 
 .hero-track {
   position: relative;
-  height: 490vh;
-  height: 490svh;
+  height: 475vh;
+  height: 475svh;
+  height: round(475svh, 1px); /* whole pixels, or the desktop ends up a hair off */
 }
 
 .hero-track.is-still {
@@ -242,8 +243,8 @@ p {
   position: absolute;
   bottom: 0;
   width: 1px;
-  height: 30vh;
-  height: 30svh;
+  height: 15vh;
+  height: 15svh;
 }
 
 /* Laid out at the size of the window. While the camera moves, hero.js shrinks it onto the laptop. */
@@ -277,7 +278,6 @@ html:has(.desktop:not(.is-moving, .is-flat, [inert])) { scroll-padding-top: 0; }
 
 .desktop.is-moving {
   border-radius: 14px;
-  pointer-events: none;
   will-change: transform;
 }
 

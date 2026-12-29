@@ -1,6 +1,7 @@
 /* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
 /* The apps, in the order the Apps screen shows them. Each file exports build(win, what).
-   `label` is what a screen reader calls the window, where that isn't the app's name. */
+   `label` is what a screen reader calls the window, where that isn't the app's name.
+   `keepShape` is width over height: Only Gains has the body of an iPhone 17 Pro, 71.9 by 150 mm. */
 
 import { projects } from '../content.js';
 
@@ -8,7 +9,7 @@ const urlOf = (id) => projects.find((p) => p.id === id).url;
 
 export const apps = [
   { id: 'app-store', name: 'App Store', icon: 'app-store', size: [1080, 720], min: [480, 360], load: () => import('./store.js') },
-  { id: 'only-gains', name: 'Only Gains', icon: 'only-gains', size: [331, 736], min: [200, 440], keepShape: true, frames: true, url: urlOf('only-gains'), load: () => import('./phone.js') },
+  { id: 'only-gains', name: 'Only Gains', icon: 'only-gains', size: [353, 736], min: [153, 320], keepShape: 71.9 / 150, frames: true, url: urlOf('only-gains'), load: () => import('./phone.js') },
   { id: 'nody-quest', name: 'Nody Quest', icon: 'nody-quest', size: [1140, 720], min: [480, 320], frames: true, url: urlOf('nody-quest'), load: () => import('./game.js') },
   { id: 'safari', name: 'Safari', icon: 'safari', size: [1040, 700], min: [480, 320], frames: true, load: () => import('./safari.js') },
   { id: 'finder', name: 'Finder', icon: 'finder', size: [920, 560], min: [480, 320], load: () => import('./finder.js') },

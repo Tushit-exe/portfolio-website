@@ -19,6 +19,8 @@ function paper() {
     const pick = wallpapers.find((w) => w.id === id) ?? wallpapers[0];
     const sheet = h('div', { class: 'sheet', style: { background: pick.colour } }, h('img', { src: pick.src, alt: '', draggable: 'false' }));
     const first = !box.children.length;
+    // What the glass of the widgets looks like without its blur: darker, with a touch of the wallpaper
+    document.documentElement.style.setProperty('--far', pick === wallpapers[0] ? 'rgb(34 13 17 / .86)' : `rgb(${[22, 9, 12].map((dark, n) => Math.round((dark + parseInt(pick.colour.slice(1 + n * 2, 3 + n * 2), 16)) / 2)).join(' ')} / .86)`);
     // On upright screens the page around the frame shows the same picture at the sides
     try { window.frameElement?.parentElement?.style.setProperty('--wallpaper', `url("${pick.src}")`); } catch { /* not ours */ }
     if (first) { box.append(sheet); return; }
@@ -73,7 +75,7 @@ export function mount(root) {
   }
 
   function render() {
-    const files = listing('desktop').reverse(); // the folder first
+    const files = listing('desktop');
     chosen = new Set([...chosen].filter((id) => files.some((f) => f.id === id)));
     list.replaceChildren(...files.map((f) => {
       const el = h('div', {
@@ -118,7 +120,7 @@ export function mount(root) {
     e.preventDefault();
     showMenu([
       { label: 'Get Info', run: () => open('about') },
-      { label: 'Open Projects', run: () => open('finder', 'projects') }, '-',
+      { label: 'Open Projects', run: () => open('app-store', 'discover') }, '-',
       { label: 'Change Wallpaper…', run: () => open('settings', 'wallpaper') },
       { label: dark.get() ? 'Use Light Mode' : 'Use Dark Mode', run: () => look.set(dark.get() ? 'light' : 'dark') }, '-',
       { label: 'New Terminal Window', run: () => open('terminal') },

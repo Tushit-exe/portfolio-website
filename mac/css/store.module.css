@@ -283,11 +283,16 @@
   top: 14px;
   right: 18px;
 }
+/* As big as the card, so the button in it covers the picture too */
 .cardWords {
   position: absolute;
-  inset: auto 20px 16px;
+  inset: 0;
+  padding: 0 20px 16px;
+  display: grid;
+  align-content: end;
 }
 .cardWords span {
+  margin-bottom: 1px;
   font-size: 11px;
   font-weight: 600;
   color: rgb(255 255 255 / 0.8);

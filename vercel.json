@@ -39,6 +39,24 @@
       ]
     },
     {
+      "source": "/assets/turn/(w|m).bin",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/mac/(fonts|icons|symbols|wallpapers|work)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
       "source": "/mac/store/(.*)",
       "headers": [
         {

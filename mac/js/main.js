@@ -12,12 +12,13 @@ import * as search from './search.js';
 import * as quicklook from './quicklook.js';
 import * as notices from './notices.js';
 import * as screens from './screens.js';
+import * as portrait from './portrait.js';
 
 const mac = document.getElementById('mac');
 mac.dataset.madeBy = 'Tushit Audi, tushitaudi.com';
 desktop.mount(mac);
 mac.append(windowLayer);
-for (const part of [dock, launcher, menubar, quicklook, search, notices, screens]) part.mount(mac);
+for (const part of [dock, launcher, menubar, quicklook, search, notices, screens, portrait]) part.mount(mac);
 
 const shade = h('div', { class: 'shade' });
 mac.append(shade);
@@ -28,7 +29,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 /* The menu on the page around this desktop asks for one of these by name. Nothing else can be opened from outside. */
-const doors = { work: ['finder', 'projects'], about: ['about'], services: ['notes', 'services'], process: ['notes', 'process'] };
+const doors = { work: ['app-store', 'discover'], about: ['about'], services: ['notes', 'services'], process: ['notes', 'process'] };
 if (window.parent !== window) {
   window.addEventListener('message', (e) => {
     if (e.source !== window.parent || e.origin !== location.origin || e.data?.type !== 'desktop-open' || !Object.hasOwn(doors, e.data.what)) return;

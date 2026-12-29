@@ -165,7 +165,7 @@ export function build(win, what = 'home') {
 
   function describe() {
     const f = chosen.size === 1 ? file([...chosen][0]) : null;
-    const p = place() === 'trash' ? null : f?.project ?? (f?.about && { kind: f.kind, about: f.about, tags: [], url: f.id });
+    const p = place() === 'trash' ? null : f?.project ?? (f?.about && { kind: f.kind, about: f.about, tags: [] });
     details.hidden = !p;
     if (!p) { details.replaceChildren(); return; }
     details.replaceChildren(...[
@@ -173,7 +173,7 @@ export function build(win, what = 'home') {
       h('h3', { text: nameOf(f.id) }), h('p', { class: 'f-soft', text: p.kind }),
       h('p', { class: 'f-about', text: p.about }),
       p.tags.length && h('div', { class: 'f-tags' }, p.tags.map((t) => h('button', { type: 'button', on: { click: () => go(`tag:${t}`) } }, dot(t), t))),
-      p.url && h('button', { type: 'button', class: 'button is-blue', text: 'Open', on: { click: () => openFile(f.id) } }),
+      h('button', { type: 'button', class: 'button is-blue', text: f.project ? 'View in App Store' : 'Open', on: { click: () => openFile(f.id) } }),
     ].filter(Boolean));
   }
 

@@ -2,7 +2,6 @@
 /* The App Store: my projects, laid out like Apple's. The words are in store/projects.json. */
 
 import { h, symbol } from '../kit.js';
-import { projects as linked } from '../content.js';
 import { discover, findProjects, getProject, inSection } from '../store/data.js';
 import { projectPage } from '../store/page.js';
 import { card, cx, row } from '../store/parts.js';
@@ -21,8 +20,9 @@ const pageOf = (id) => PAGES.find((page) => page.id === id);
 const isPlace = (id) => Boolean(pageOf(id) || getProject(id));
 
 export function build(win, what) {
-  const trail = [{ place: isPlace(what) ? what : 'discover', top: 0 }]; // `top` is how far down each visited page was
-  let at = 0;
+  const trail = [{ place: pageOf(what) ? what : 'discover', top: 0 }]; // `top` is how far down each visited page was
+  if (getProject(what)) trail.push({ place: what, top: 0 }); // opened at a project: Back leads to Discover
+  let at = trail.length - 1;
   let query = '';
   let during = null; // aborted when the page is left
   win.signal.addEventListener('abort', () => during?.abort());
@@ -61,10 +61,10 @@ export function build(win, what) {
     if (query) clear(); else at -= 1;
     draw(trail[at].top);
   }
-  function act({ action, name, id }) {
+  function act({ action, name, url }) {
     if (action.does === 'open') open(action.app);
     if (action.does === 'ask') open('mail', name);
-    if (action.does === 'browse') open('safari', linked.find((one) => one.id === id)?.url);
+    if (action.does === 'browse') open('safari', url);
   }
 
   /* ---------- Pages ---------- */

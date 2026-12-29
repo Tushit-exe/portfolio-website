@@ -8,7 +8,7 @@ import { canFrame, launching, newTab, power, searching } from '../system.js';
 import { toolbar } from '../windows.js';
 import '../../css/safari.css';
 
-const favourites = projects.filter((p) => p.url).sort((a, b) => (b.id === 'nody-quest') - (a.id === 'nody-quest')); // the page it opens with goes first
+const favourites = projects.filter((p) => p.url && canFrame(p.url)).sort((a, b) => (b.id === 'nody-quest') - (a.id === 'nody-quest')); // the page it opens with goes first
 
 const START = ''; // the start page's place in a tab's history
 

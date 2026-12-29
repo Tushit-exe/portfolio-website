@@ -24,6 +24,6 @@ export async function GET() {
     const res = await fetch(CALENDAR, { headers: { 'User-Agent': 'tushitaudi.com' }, signal: AbortSignal.timeout(6000) });
     if (res.ok) found = readCalendar(await res.text());
   } catch { /* the widget has its own numbers */ }
-  // Asked for at most every six hours, or again in ten minutes when it didn't work
-  return Response.json(found ?? {}, { headers: { 'Cache-Control': `public, s-maxage=${found ? 21600 : 600}, stale-while-revalidate=604800` } });
+  // Asked for at most every six hours, or again in ten minutes when it didn't work. A browser keeps it for ten minutes
+  return Response.json(found ?? {}, { headers: { 'Cache-Control': `public, max-age=600, s-maxage=${found ? 21600 : 600}, stale-while-revalidate=604800` } });
 }

@@ -43,4 +43,5 @@
 @media (max-width: 767px) and (max-height: 640px) { .w-show { display: none; } }
 @media (max-width: 767px) and (max-height: 470px) { .w-git { display: none; } }
 
-.is-far .widget { background: rgb(34 13 17 / .86); }
+/* --far comes with the wallpaper (desktop.js) */
+.is-far .widget { background: var(--far); }

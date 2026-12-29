@@ -4,7 +4,6 @@
 import { cell } from './kit.js';
 import { apps } from './apps/index.js';
 import { me, projects } from './content.js';
-import { canFrame, newTab } from './system.js';
 import { open } from './windows.js';
 
 const folder = (id, name, art, symbolName) => ({ id, name, type: 'folder', kind: 'Folder', art, symbol: symbolName, fixed: true });
@@ -42,7 +41,7 @@ export function listing(place) {
   if (place === 'trash') return trashed.get().filter((id) => !gone(id)).map(file).filter(Boolean);
   if (place === 'recents') return all.filter((f) => f.project?.url && here(f));
   if (place === 'applications') return all.filter((f) => f.type === 'app');
-  if (place === 'desktop') return ['about-me', 'projects'].map(file).filter(here);
+  if (place === 'desktop') return ['app:app-store', 'about-me'].map(file).filter(here);
   if (place === 'home') return ['applications', 'desktop', 'documents', 'downloads', 'projects'].map(file);
   if (place.startsWith('tag:')) return all.filter((f) => f.project?.tags.includes(place.slice(4)) && here(f));
   return all.filter((f) => f.in === place && here(f));
@@ -62,14 +61,11 @@ export function emptyTrash() { erased.set([...erased.get(), ...trashed.get()]); 
 
 export const peeking = cell(null); // id of the file in Quick Look
 
-export function openLink(url) { if (canFrame(url)) open('safari', url); else newTab(url); }
-
-/** What double-clicking does. */
+/** What double-clicking does. A project opens its page in the App Store. */
 export function openFile(id) {
   const f = file(id);
   if (!f || inTrash(id)) return;
   if (f.app) open(f.app);
   else if (f.type === 'folder') open('finder', id);
-  else if (f.project?.url) openLink(f.project.url);
-  else peeking.set(id);
+  else if (f.project) open('app-store', id);
 }

@@ -6,6 +6,7 @@ import { getApp } from './apps/index.js';
 
 const BAR = 32; // the menu bar
 const DOCK = 92; // kept free for the dock
+const AIR = 36; // a window that keeps its shape opens this far under the menu bar
 const STEP = 22; // each new window goes this much further down and right
 const EDGE = { side: 80, below: 60 }; // how much of a window always stays on screen
 const SPRING = { spring: [420, 38] };
@@ -34,6 +35,7 @@ function draw(win) {
   style.top = `${r.y}px`;
   style.width = `${r.w}px`;
   style.height = `${r.h}px`;
+  if (win.app.keepShape) style.setProperty('--wide', `${r.w}px`); // everything drawn on it follows from this
   win.el.classList.toggle('is-full', win.full);
   win.el.classList.toggle('is-wide', kind !== 'own');
   const [, amber, green] = win.el.querySelectorAll('.lights button');
@@ -88,9 +90,16 @@ export function focusDesktop() {
 /** Where a new window of an app goes, and how big it is there. */
 export function startRect(app) {
   const most = innerHeight - BAR - DOCK;
-  const tall = app.keepShape ? Math.max(320, Math.min(app.size[1], most - 24)) : Math.min(app.size[1], most - 24);
-  const w = Math.min(app.keepShape ? Math.round(tall * (app.size[0] / app.size[1])) : app.size[0], innerWidth - 40);
   const step = (openWindows.get().length % 6) * STEP;
+  if (app.keepShape) {
+    // As tall as fits above the dock, in whole pixels so its edges stay sharp
+    const room = most - AIR;
+    const w = Math.floor(clamp(room, 320, app.size[1]) * app.keepShape);
+    const tall = Math.round(w / app.keepShape);
+    return { x: Math.round((innerWidth - w) / 2 - 80 + step), y: BAR + AIR + Math.round(clamp((room - tall) / 2 - 20 + step, 0, Math.max(0, room - tall))), w, h: tall };
+  }
+  const tall = Math.min(app.size[1], most - 24);
+  const w = Math.min(app.size[0], innerWidth - 40);
   return { x: Math.max(0, (innerWidth - w) / 2 - 80 + step), y: BAR + Math.max(8, (most - tall) / 2 - 20 + step), w, h: tall };
 }
 
@@ -199,10 +208,10 @@ export async function open(id, what) {
   win.el = h('section', { class: `win app-${id} ${app.keepShape ? 'keeps-shape' : ''}`, role: 'dialog', 'aria-label': app.label ?? app.name, tabindex: '-1' },
     win.body,
     app.frames && h('div', { class: 'win-shield' }),
-    h('div', { class: 'lights' }, light('red', 'Close', win.close), light('amber', 'Minimize', win.hide), !app.keepShape && light('green', 'Enter Full Screen', (e) => (e.altKey ? win.zoom() : win.fill()))),
+    h('div', { class: 'lights', 'data-drag': Boolean(app.keepShape) }, light('red', 'Close', win.close), light('amber', 'Minimize', win.hide), !app.keepShape && light('green', 'Enter Full Screen', (e) => (e.altKey ? win.zoom() : win.fill()))),
     !app.keepShape && ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].map((side) => h('i', { class: `grip ${side}`, on: { pointerdown: (e) => resizeBy(win, side, e) } })));
   win.el.addEventListener('pointerdown', () => focusWindow(win), true);
-  win.body.addEventListener('pointerdown', (e) => { if (e.target.closest('[data-drag]')) dragBy(win, e); });
+  win.el.addEventListener('pointerdown', (e) => { if (e.target.closest('[data-drag]')) dragBy(win, e); });
   let onBar = false; // while it's dragged the window itself gets the pointer, so the press says where it was
   win.body.addEventListener('pointerdown', (e) => { onBar = Boolean(e.target.closest('[data-drag]') && !e.target.closest('button, a, input, textarea, [data-still]')); });
   win.el.addEventListener('dblclick', () => { if (onBar && !win.full) zoomWindow(win); });
@@ -239,7 +248,7 @@ window.addEventListener('resize', () => {
       r.w = Math.min(r.w, innerWidth);
       r.h = Math.min(r.h, innerHeight - BAR);
       r.x = clamp(r.x, 0, innerWidth - r.w);
-      r.y = clamp(r.y, BAR, innerHeight - r.h);
+      r.y = clamp(r.y, BAR, Math.max(BAR, innerHeight - r.h - (win.app.keepShape ? DOCK : 0)));
     }
     draw(win);
   }

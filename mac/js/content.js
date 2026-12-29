@@ -1,5 +1,7 @@
 /* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
-/* Everything the desktop says about me. The apps read it from here. The App Store has its own words in store/projects.json. */
+/* Everything the desktop says about me. The apps read it from here. My projects are in store/projects.json. */
+
+import brief from './store/projects.json?brief';
 
 export const me = {
   name: 'Tushit Audi',
@@ -24,29 +26,8 @@ export const me = {
 
 export const welcome = { title: 'Welcome 👋', body: 'Double-click an icon to open it, or press ⌘K to search.' };
 
-/* The project folders in Finder. Each tag gets the next colour, in the order the tags first appear. */
-export const projects = [
-  {
-    id: 'only-gains', name: 'Only Gains', kind: 'My own app', tags: ['Apps', 'Supabase', 'AI'], url: 'https://only-gains-eight.vercel.app',
-    about: 'A gym app for lifting, food and cardio. It works with no signal, needs no account, and counts your pushups through the phone camera.',
-  },
-  {
-    id: 'nody-quest', name: 'Nody Quest', kind: 'My own game', tags: ['Apps', 'Automations', 'AI'], url: 'https://nodyquest.tushitaudi.com',
-    about: 'A browser game that teaches workflow automation from zero, with lessons, puzzles and an AI helper. Best on a laptop.',
-  },
-  {
-    id: 'talisman-coffee', name: 'Talisman Coffee', kind: 'Concept, sample data', tags: ['Apps', 'Concept'], url: `${location.origin}/work/talisman-coffee.html`,
-    about: 'A concept dashboard for a cafe manager: tables, orders, guests, and an AI assistant designed to take WhatsApp bookings.',
-  },
-  {
-    id: 'lead-finder', name: 'Lead Finder', kind: 'Internal tool', tags: ['Automations', 'n8n'], url: `${location.origin}/work/previews/lead-finder.jpg`,
-    about: 'An n8n workflow that finds local businesses, looks up a contact email, skips duplicates and saves the good leads every day.',
-  },
-  {
-    id: 'rose-eros', name: 'Rose & Eros', kind: 'In progress', tags: ['Websites'],
-    about: 'An online store for a perfume brand. The case study goes up when the store launches.',
-  },
-];
+/* My projects, for Finder, search, Safari and Terminal: a few fields of each one in store/projects.json, picked in vite.config.js. */
+export const projects = brief.map((p) => ({ ...p, url: p.url && new URL(p.url, location.origin).href }));
 
 export const skills = {
   Front: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React'],

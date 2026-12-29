@@ -18,7 +18,7 @@ export function mount(root) {
       h('div', { class: 'peek-top' },
         h('button', { type: 'button', class: 'peek-shut', 'aria-label': 'Close', on: { click: shut } }, symbol('xmark')),
         h('strong', { text: nameOf(id) }),
-        (!p || p.url) && h('button', { type: 'button', class: 'peek-open', text: p ? 'Open Link' : 'Open', on: { click: () => { shut(); openFile(id); } } })),
+        h('button', { type: 'button', class: 'peek-open', text: p ? 'View in App Store' : 'Open', on: { click: () => { shut(); openFile(id); } } })),
       h('div', { class: 'peek-body scrolls' },
         h('div', { class: 'peek-art' }, icon(f.art)),
         h('h2', { text: nameOf(id) }), h('p', { class: 'peek-kind', text: p?.kind ?? f.kind }),

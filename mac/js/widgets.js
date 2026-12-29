@@ -3,7 +3,7 @@
 
 import { h, isPhone } from './kit.js';
 import { featured, github, me } from './content.js';
-import { icon, newTab, told } from './system.js';
+import { icon, newTab } from './system.js';
 import { front, open, openWindows, windowLayer } from './windows.js';
 import '../css/widgets.css';
 
@@ -33,7 +33,7 @@ function activity() {
     button.replaceChildren(calendar(days), h('span', {}, h('strong', { text: total.toLocaleString('en') }), h('span', { class: 'w-soft' }, 'GitHub contributions', h('br'), since)));
   };
   draw(github);
-  told('awake').then(() => fetch('/api/github', { signal: AbortSignal.timeout(9000) })).then((res) => res.json())
+  fetch('/api/github', { signal: AbortSignal.timeout(9000) }).then((res) => res.json())
     .then((now) => { if (now.total >= 1 && now.days) draw(now); }).catch(() => { /* keeps the numbers it has */ });
   return button;
 }

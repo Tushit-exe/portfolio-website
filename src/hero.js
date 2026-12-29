@@ -1,17 +1,19 @@
 /* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
 /* The opening. Scrolling plays a short film as still pictures on a canvas: the camera goes from
    my face, round behind my head, to the laptop, then into its screen. While I'm in front of the laptop, a picture of
-   the desktop is painted into the film itself, on the same canvas, so nothing can come between me and it. Once I'm
-   out of the way, the real desktop fades in over that picture and grows until it fills the window.
+   the desktop as it looks right now (mac/js/portrait.js) is painted into the film itself, on the same canvas, so
+   nothing can come between me and it. Once I'm out of the way, the real desktop fades in over that picture and grows
+   until it fills the window.
    At the top, a cut-out of the first picture sits exactly over the film. */
 
-import { createFilm } from './film.js';
+import { createFilm, readSmall } from './film.js';
+import { createFollow } from './follow.js';
 import { CORNERS, FIRST } from './screen.js';
 
 const W = 1600; // the size all positions below are measured in
 const H = 900;
-const WIDE = { path: '/assets/turn/w/', desktop: '/assets/screen/desktop-wide.webp', cuts: '/assets/screen/w/', count: 149, x: 0, w: W };
-const TALL = { path: '/assets/turn/m/', desktop: '/assets/screen/desktop-tall.webp', cuts: '/assets/screen/m/', count: 75, x: 303, w: 867 }; // phones get the middle only
+const WIDE = { path: '/assets/turn/w/', small: '/assets/turn/w.bin', cuts: '/assets/screen/w/', count: 149, x: 0, w: W };
+const TALL = { path: '/assets/turn/m/', small: '/assets/turn/m.bin', cuts: '/assets/screen/m/', count: 75, x: 303, w: 867 }; // phones get the middle only
 
 const HAIR = 0.055; // top of the hair in the first picture
 const LEAVE = 0.03; // the first screen has cleared by here: no later than the film starts (TURN)
@@ -19,10 +21,12 @@ const TURN = [0.03, 0.88];
 const PUSH = [0.65, 0.95]; // starts while the camera is still turning, so the two are one move
 const CLEAR = [128, 137]; // up to here I'm in front of part of the screen, and my outline is painted over the desktop
 const LIVE = [138, 144]; // then the real desktop fades in over its picture
-const LOAD = 0.08; // when the desktop starts loading, so it's ready before the laptop comes into view
+const LOAD = 0.3; // the desktop loads in a quiet moment. Someone who scrolls straight on gets it by here at the latest
+const QUIET = 250; // milliseconds without moving
+const SHARP = 1.6; // canvas pixels for each of the page's. The film has no more detail than this
+const WHEEL = 160; // milliseconds after which a turn of the wheel is over
 const SCREEN = 1.54; // width to height of the laptop's screen
 
-// The Mac we wrote ourselves is in os/. Until Tushit picks it, it only shows with ?new in the address.
 const MAC = '/mac/index.html'; // our own, in mac/
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -81,9 +85,13 @@ export function initHero(reducedMotion) {
   let film = null; // the pictures, each with the part of the laptop's screen that shows
   let painted = ''; // what's on the canvases, so nothing is drawn twice
   let rest = 0; // how far down the picture starts
+  let length = 0; // how much scrolling the film takes
   let now = 0;
   let goal = 0;
   let running = 0;
+  const follow = createFollow();
+  let clearing = 1; // a sharp picture fading in over the small one, from 0 to 1
+  let drawn_ = null; // the picture drawn last: { n, sharp }
   let desk = null; // the picture of the desktop
   let glow = 0; // the laptop's screen comes on, from 0 to 1, once the desktop has started up
   let typing = null; // where the page was when someone began to type on the desktop
@@ -91,39 +99,64 @@ export function initHero(reducedMotion) {
 
   /* ---------- Pictures ---------- */
 
-  // First and last first, then ever finer steps, so a fast scroll always has something close
+  // A small copy of the whole film first, so every scroll has the right picture. Then the sharp ones, nearest first.
   function load(next) {
     set = next;
     film?.end();
     const mine = film = createFilm(next.count, wake);
-    if (!still) {
-      const img = new Image();
-      img.src = next.desktop;
-      img.decode().then(() => { if (mine === film) { desk = img; painted = ''; wake(); } }, () => {});
-    }
-    const order = [0];
-    if (!still) {
-      order.push(next.count - 1);
-      for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < next.count; i += step) if (!order.includes(i)) order.push(i);
-    }
+    const left = new Set(still ? [0] : Array.from({ length: next.count }, (_, i) => i));
+    /** The closest one that's still missing, first the way someone scrolls down */
+    const nearest = () => {
+      const here = Math.round(pictureAt(part(goal, TURN)) / (next === TALL ? 2 : 1));
+      let best;
+      let least = Infinity;
+      for (const i of left) { const far = i >= here ? i - here : (here - i) * 3; if (far < least) { least = far; best = i; } }
+      left.delete(best);
+      return best;
+    };
     const get = async (src) => {
       const answer = await fetch(src);
       if (!answer.ok) throw new Error(src);
       return answer.blob();
     };
     const one = () => {
-      const i = order.shift();
+      const i = nearest();
       if (i === undefined || mine !== film) return;
       const name = `${String(i).padStart(3, '0')}.webp`;
       const at = next === TALL ? i * 2 : i;
       Promise.all([get(next.path + name), !still && at >= FIRST && at < CLEAR[1] ? get(next.cuts + name) : null]).then((blobs) => {
         if (mine !== film) return;
-        mine.add(i, blobs);
+        mine.addSharp(i, blobs);
         one();
       }, one);
     };
     one();
-    if (!still) for (let k = 0; k < 5; k += 1) one();
+    if (still) return;
+    readSmall(next.small, (n, blobs) => { if (mine === film) mine.addSmall(n, blobs); }).catch(() => {}).then(() => {
+      for (let k = 0; k < 5; k += 1) one();
+      soonLoadDesktop();
+    });
+  }
+
+  /* ---------- The desktop ---------- */
+
+  // Starting it takes the browser a moment, and that would show as a hitch in the film. So it waits until nobody scrolls.
+  let quiet = 0;
+  function loadDesktop() { clearTimeout(quiet); if (!frame.src) frame.src = MAC; }
+  function soonLoadDesktop() { if (!frame.src) { clearTimeout(quiet); quiet = setTimeout(() => { if (running) soonLoadDesktop(); else loadDesktop(); }, QUIET); } }
+
+  // Its picture for the film, drawn again whenever it looks different, also in a quiet moment
+  let redraw = 0;
+  function photograph() {
+    clearTimeout(redraw);
+    redraw = setTimeout(async () => {
+      if (running && desk) { photograph(); return; }
+      const mine = redraw;
+      try {
+        const made = await frame.contentWindow.desktopPicture(sw, vh, Math.min(2, 1700 / sw));
+        if (mine === redraw) { desk = made; painted = ''; wake(); }
+      } catch { /* the laptop stays dark until the real one shows */ }
+    }, desk ? 120 : 0);
   }
 
   /* ---------- Layout ---------- */
@@ -136,7 +169,8 @@ export function initHero(reducedMotion) {
       desktop.style.width = `${sw}px`;
       desktop.style.left = `${(vw - sw) / 2}px`;
     }
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    length = hold.offsetTop - vh;
+    const dpr = Math.min(window.devicePixelRatio || 1, SHARP);
     for (const [c, pen] of [[canvas, ctx], [cover, top]]) {
       const [w, h] = [Math.round(vw * dpr), Math.round(vh * dpr)];
       // Setting the size wipes the picture, so only when it's new
@@ -146,6 +180,7 @@ export function initHero(reducedMotion) {
     }
     const next = vw <= vh ? TALL : WIDE;
     if (next !== set) load(next);
+    if (desk) photograph();
     // Room above the hair, more on bigger screens
     const hair = 64 + vh * (set === TALL ? 0.03 : 0.015) + 0.56 * Math.min(vw * 0.154, vh * 0.3);
     rest = Math.max(0, hair - HAIR * H * scale());
@@ -175,9 +210,15 @@ export function initHero(reducedMotion) {
   // A frame keeps the wheel and touches to itself. Hand them to the page, unless what's under the
   // pointer can still scroll that way, or a finger is moving a window.
   let glide = 0; // the roll after a swipe
-  window.addEventListener('touchstart', () => cancelAnimationFrame(glide), { passive: true });
+  window.addEventListener('touchstart', () => { cancelAnimationFrame(glide); follow.touch(); }, { passive: true });
+  let turned = -Infinity; // the last turn of the wheel
+  const turn = (e) => {
+    turned = performance.now();
+    if (!e.ctrlKey) follow.wheel(turned, e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? vh : 1));
+  };
   frame.addEventListener('load', () => {
     const inside = frame.contentWindow;
+    if (inside.desktopPicture) { inside.addEventListener('desktop-changed', photograph); photograph(); }
     const own = (el, dy) => {
       for (let e = el; e?.nodeType === 1; e = e.parentElement) {
         const room = e.scrollHeight - e.clientHeight;
@@ -224,6 +265,7 @@ export function initHero(reducedMotion) {
       return owner;
     };
     window.addEventListener('wheel', (e) => push(e, () => 'page'), { passive: true });
+    inside.addEventListener('wheel', turn, { passive: true });
     inside.addEventListener('wheel', (e) => {
       // Sideways belongs to the row of pictures under the pointer
       if (e.defaultPrevented || e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -244,6 +286,7 @@ export function initHero(reducedMotion) {
     let moved = 0;
     inside.addEventListener('touchstart', (e) => {
       cancelAnimationFrame(glide);
+      follow.touch();
       const held = e.target.closest?.('[role="dialog"], [role="slider"], input, [data-icon-id], [data-launcher], nav');
       from = e.touches.length === 1 && !held ? at(e) : null;
       speed = 0;
@@ -354,7 +397,7 @@ export function initHero(reducedMotion) {
 
   // The picture of the desktop, painted onto the laptop's screen in small tiles, because a canvas has no perspective
   function paintDesk(corners) {
-    const [w, h, across, down] = [desk.naturalWidth, desk.naturalHeight, 8, 5];
+    const [w, h, across, down] = [desk.width, desk.height, 8, 5];
     const k = solve([0, 0, 1, 0, 1, 1, 0, 1], corners);
     const at = (u, v) => { const d = k[6] * u + k[7] * v + 1; return [(k[0] * u + k[1] * v + k[2]) / d, (k[3] * u + k[4] * v + k[5]) / d]; };
     const [tw, th] = [w / across, h / down];
@@ -373,10 +416,12 @@ export function initHero(reducedMotion) {
     for (let c = 0; c < across; c += 1) {
       for (let d = 0; d < down; d += 1) {
         const [o, a, b] = [at(c / across, d / down), at((c + 1) / across, d / down), at(c / across, (d + 1) / down)];
-        const [mw, mh] = [Math.min(tw + 2, w - c * tw), Math.min(th + 2, h - d * th)]; // a little over the next tile, so no seam shows
+        // A little over the ones beside it on every side, so no seam shows
+        const [l, t] = [c ? 2 : 0, d ? 2 : 0];
+        const [mw, mh] = [Math.min(tw + 2, w - c * tw) + l, Math.min(th + 2, h - d * th) + t];
         ctx.save();
         ctx.transform((a[0] - o[0]) / tw, (a[1] - o[1]) / tw, (b[0] - o[0]) / th, (b[1] - o[1]) / th, o[0], o[1]);
-        ctx.drawImage(desk, c * tw, d * th, mw, mh, 0, 0, mw, mh);
+        ctx.drawImage(desk, c * tw - l, d * th - t, mw, mh, -l, -t, mw, mh);
         ctx.restore();
       }
     }
@@ -393,6 +438,7 @@ export function initHero(reducedMotion) {
     } catch { /* still loading */ }
   };
   // Black while it starts up. Then its picture comes on, and the wallpaper carries on past its sides (upright screens)
+  let settle = 0;
   let starting = 0;
   function lightUp() {
     if (desktop.classList.contains('is-on')) return;
@@ -412,8 +458,13 @@ export function initHero(reducedMotion) {
       desktop.style.transform = matrix([0, 0, sw, 0, sw, vh, 0, vh], screen.map((v, n) => (n % 2 ? v : v - left)));
     }
     canvas.style.visibility = arrived ? 'hidden' : '';
-    if (desktop.inert === arrived) {
+    // A turn of the wheel stays with whatever it began on. Taking that away halfway makes Safari drop the rest of it.
+    const turning = performance.now() - turned < WHEEL;
+    if (desktop.inert === arrived && turning) { clearTimeout(settle); settle = setTimeout(wake, WHEEL); }
+    if (!arrived && !desktop.inert && turning) desktop.style.visibility = 'visible';
+    if (desktop.inert === arrived && !turning) {
       desktop.inert = !arrived;
+      if (!arrived && !(screen && live)) desktop.style.visibility = 'hidden';
       // Keys belong to the page again
       if (!arrived && document.activeElement === frame) frame.blur();
     }
@@ -426,7 +477,7 @@ export function initHero(reducedMotion) {
       far(true);
     } else settling ||= setTimeout(() => far(false), 200);
     // It starts up when the screen lights, not before
-    if (!frame.src && (now > LOAD || goal > LOAD)) frame.src = MAC;
+    if (now > LOAD || goal > LOAD) loadDesktop();
     if (arrived || screen) frame.dataset.awake = 'yes';
     if (arrived) frame.dataset.arrived = 'yes';
     lightUp();
@@ -440,8 +491,15 @@ export function initHero(reducedMotion) {
     const { s, x, y } = place(now);
     const exact = pictureAt(part(now, TURN)); // out of the 149
     const i = Math.round(exact / (set === TALL ? 2 : 1));
-    const picture = film.get(i);
+    const moving = now !== goal;
+    const picture = film.get(i, moving);
     const img = picture?.img;
+    // Once it stands still the sharp picture fades in over the small one. During a move nobody sees the change.
+    if (picture) {
+      if (!moving && picture.sharp && drawn_ && !drawn_.sharp && drawn_.n === picture.n && picture.under) clearing = 0;
+      else if (moving || drawn_?.n !== picture.n || !picture.under) clearing = 1;
+      drawn_ = { n: picture.n, sharp: picture.sharp };
+    }
     const push = still ? 0 : part(now, PUSH);
     let screen = null; // where the laptop's screen is, once we move towards it
     let live = 0; // how much of the real desktop shows over its picture
@@ -449,15 +507,21 @@ export function initHero(reducedMotion) {
     if (picture) canvas.dataset.drawn = String(picture.n);
     if (img) {
       const drawn = picture.n;
-      const paint = [drawn, s, x, y, vw, vh, Boolean(picture.cut), glow, Boolean(desk)].join();
+      const paint = [drawn, s, x, y, vw, vh, Boolean(picture.cut), glow, Boolean(desk), picture.sharp, clearing, moving].join();
       const isNew = paint !== painted;
       painted = paint;
       if (isNew) {
-        ctx.fillStyle = '#070608';
-        ctx.fillRect(0, 0, vw, vh);
+        // Finer drawing takes several times as long, and nobody sees it in a move
+        ctx.imageSmoothingQuality = moving ? 'low' : 'high';
+        top.imageSmoothingQuality = ctx.imageSmoothingQuality;
+        if (set === TALL || still) { ctx.fillStyle = '#070608'; ctx.fillRect(0, 0, vw, vh); } // the wide one covers everything
         // Stretch the top edge upwards to fill the room above the picture
-        if (y > 0) ctx.drawImage(img, 0, 0, img.width, 2, x + set.x * s, 0, set.w * s, y + 1);
-        ctx.drawImage(img, x + set.x * s, y, set.w * s, H * s);
+        for (const [one, clear] of clearing < 1 ? [[picture.under, 1], [img, clearing]] : [[img, 1]]) {
+          ctx.globalAlpha = clear;
+          if (y > 0) ctx.drawImage(one, 0, 0, one.width, 2, x + set.x * s, 0, set.w * s, y + 1);
+          ctx.drawImage(one, x + set.x * s, y, set.w * s, H * s);
+        }
+        ctx.globalAlpha = 1;
       }
 
       // The phone set has every second picture. Use the corners of the picture actually drawn.
@@ -475,17 +539,19 @@ export function initHero(reducedMotion) {
             const ys = corners.filter((v, n) => n % 2);
             const [l, t] = [Math.min(...xs) - 2, Math.min(...ys) - 2];
             const at = [x + set.x * s, y, set.w * s, H * s];
-            top.clearRect(0, 0, vw, vh);
+            const box = [l, t, Math.max(...xs) + 2 - l, Math.max(...ys) + 2 - t];
+            top.clearRect(...box);
             top.save();
             top.beginPath();
-            top.rect(l, t, Math.max(...xs) + 2 - l, Math.max(...ys) + 2 - t);
+            top.rect(...box);
             top.clip();
             top.drawImage(img, ...at);
             top.globalCompositeOperation = 'destination-out';
             top.drawImage(picture.cut, ...at);
             top.restore();
             ctx.globalAlpha = over;
-            ctx.drawImage(cover, 0, 0, vw, vh);
+            const dpr = cover.width / vw;
+            ctx.drawImage(cover, ...box.map((v) => v * dpr), ...box);
             ctx.globalAlpha = 1;
           }
         }
@@ -511,12 +577,13 @@ export function initHero(reducedMotion) {
   function step(time) {
     const dt = Math.min(50, Math.max(0, time - last) || 16); // a frame can carry an earlier time than the scroll before it
     last = time;
-    const gap = goal - now;
-    now = Math.abs(gap) < 0.0004 ? goal : now + gap * (1 - Math.exp(-dt / 85));
+    follow.step(goal, dt);
+    now = clamp(follow.now);
+    if (clearing < 1) clearing = Math.min(1, clearing + dt / 180);
     const isComing = !still && glow < 1 && desktop.classList.contains('is-on');
     if (isComing) glow = Math.min(1, glow + dt / 400);
     draw();
-    running = now !== goal || (isComing && glow < 1) ? requestAnimationFrame(step) : 0;
+    running = follow.now !== goal || clearing < 1 || (isComing && glow < 1) ? requestAnimationFrame(step) : 0;
   }
   function wake() {
     if (running) return;
@@ -533,8 +600,7 @@ export function initHero(reducedMotion) {
   }
 
   function onScroll() {
-    const film = hold.offsetTop - vh;
-    goal = typing ? 1 : still || film <= 0 ? 0 : clamp(window.scrollY / film);
+    goal = typing ? 1 : still || length <= 0 ? 0 : clamp(window.scrollY / length);
     header.classList.toggle('is-solid', still && window.scrollY > track.offsetHeight - vh + 1); // with the film, only Safari's bounce gets there
     // Without the film the header would cover the top of the desktop, now the last thing on the page
     if (still) header.classList.toggle('is-away', window.scrollY > vh / 2);
@@ -545,6 +611,9 @@ export function initHero(reducedMotion) {
   onScroll();
   try { if (sessionStorage.getItem('booted')) glow = 1; } catch { /* comes on later */ }
   now = goal; // no film when the page opens further down
+  follow.jump(goal);
+  if (goal) loadDesktop();
+  window.addEventListener('wheel', turn, { passive: true });
   window.addEventListener('scroll', onScroll, { passive: true });
   new ResizeObserver(() => { measure(); onScroll(); draw(); }).observe(hero); // at once, or the film blinks
   document.fonts?.ready.then(() => { measure(); draw(); });

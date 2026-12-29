@@ -5,7 +5,7 @@ import { h, isPhone, symbol } from '../kit.js';
 import { icon } from '../system.js';
 import '../../css/phone.css';
 
-const DRAWN = 390; // the app is drawn this wide, then made to fit
+const DRAWN = 402; // the app is drawn as wide as an iPhone 17 Pro's screen, then made to fit
 
 export function build(win) {
   const frame = h('iframe', {
@@ -15,9 +15,21 @@ export function build(win) {
   });
   const opening = h('div', { class: 'phone-wait', role: 'status' }, icon(win.app.icon), 'Opening…');
   const glass = h('div', { class: 'phone-glass' }, frame, opening);
+  const time = h('span', { class: 'phone-time' });
   win.body.append(
-    h('div', { class: 'phone-bar', 'data-drag': true }, h('span', { class: 'toolbar-title', text: win.app.name }), h('i', { class: 'phone-island' }), symbol('battery-100percent-bolt', 'phone-battery')),
+    h('div', { class: 'phone-bar', 'data-drag': true }, h('span', { class: 'toolbar-title', text: win.app.name }), h('i', { class: 'phone-island' }),
+      h('div', { class: 'phone-status', 'aria-hidden': 'true' }, time, h('i', { class: 'phone-signal' }), symbol('wifi', 'phone-wifi'), symbol('battery-100percent-bolt', 'phone-battery'))),
     glass);
+
+  // The time as an iPhone shows it, changing with the minute
+  let next = 0;
+  const tick = () => {
+    const now = new Date();
+    time.textContent = `${now.getHours() % 12 || 12}:${String(now.getMinutes()).padStart(2, '0')}`;
+    next = setTimeout(tick, 60000 - (now % 60000) + 20);
+  };
+  tick();
+  win.signal.addEventListener('abort', () => clearTimeout(next));
 
   const fit = () => {
     if (!glass.clientWidth) return;
