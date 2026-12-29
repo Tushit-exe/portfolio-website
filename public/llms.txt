@@ -1,22 +1,42 @@
 # Tushit Audi, full stack developer
 
-> Portfolio of a self-taught full stack developer in Hubballi, India, who builds mobile apps (Android and iPhone), web apps, websites and automations. Works with clients anywhere.
+> Self-taught full stack developer in Hubballi (Hubli), Karnataka, India, who builds mobile apps (Android and iPhone), web apps, websites and automations. Works with clients anywhere. Clients see a free prototype before they pay.
 
-See a free prototype before you pay. For a website, that takes 24 hours.
+The home page is a scroll film that ends in a working Mac-style desktop. [The about page](https://tushitaudi.com/about.html) has the same information as plain text.
 
-## Work
+## What he builds
 
-- [Only Gains](https://only-gains-eight.vercel.app): Free offline gym app with lifting, food, cardio and a camera pushup counter.
-- [Nody Quest](https://nodyquest.tushitaudi.com): Free browser game that teaches n8n-style workflow automation.
-- [The Talisman Coffee, cafe manager dashboard](https://tushitaudi.com/work/talisman-coffee.html): Case study for a cafe operations dashboard concept.
+- Mobile apps: Apps for Android and iPhone, for your customers or your staff. He builds the screens and the server behind them.
+- Web apps: Tools your customers or staff use in the browser, such as dashboards, booking systems and trackers.
+- Websites: A fast site that works on every phone, says clearly what you do, and is set up so Google can find it.
+- Automations: The repetitive work done for you: finding leads, replying to messages, and moving data between your tools.
+
+## Projects
+
+- [Only Gains](https://only-gains-eight.vercel.app): Gym app. Live. A free gym app for lifting, food and cardio. It works with no signal, needs no account, and counts your pushups through the phone camera. He built it because the apps he used for workouts and food both had paid plans. Built with JavaScript, Supabase.
+- [Nody Quest](https://nodyquest.tushitaudi.com): Browser game. Live. A free browser game that teaches workflow automation from zero, with lessons, puzzles and an AI helper. You learn by building, and the game checks what you really made. Best on a laptop. Built with JavaScript.
+- [Swastik App](https://tushitaudi.com/about.html#swastik-app): Business app. In progress. One app for a big plywood business that used to run on Tally, WhatsApp and written notes. It keeps stock, orders, bills, payments and staff in one place, and takes orders in English, Hindi or Hinglish. The pictures show demo data. Built with React Native, Supabase, Gemini, n8n.
+- [Swastik Website](https://tushitaudi.com/about.html#swastik-website): Website. In progress. A website for a plywood, laminate and veneer dealer. An empty room turns into a finished kitchen as you scroll, and people can browse by room or material, compare boards and ask for a quote. Built with React, TypeScript.
+- [FitWithSantosh](https://tushitaudi.com/about.html#fitwithsantosh): Website. Prototype. A website for a gym trainer who coaches online and in person. A calculator works out daily calories and protein, and one tap opens a chat on WhatsApp. Built with HTML, CSS, JavaScript.
+- [The Talisman Coffee](https://tushitaudi.com/work/talisman-coffee.html): Dashboard. Concept, sample data. A dashboard for a café manager: tables, orders, guests and messages on one screen. There is no real café behind it, but everything in it can be clicked. Built with HTML, CSS, JavaScript.
+- [Lead Finder](https://tushitaudi.com/about.html#lead-finder): Automation. Private, his own tool. A workflow that finds local businesses every day, looks for a contact email, skips the ones it already has and saves the rest. Built with n8n, Supabase.
+
+## Questions
+
+- Can I see something before I pay? Yes. You get a working prototype first, free. If it’s not right, you owe nothing. For a website, the prototype takes 24 hours.
+- How long does a website take? A standard website takes 5 days. For anything bigger, you get a timeline before he starts.
+- Do you build the server side too? Yes. He’s a full stack developer, so he builds both the part people see and the server and database behind it.
+- Do you use AI? Yes, he uses AI tools to work faster, then tests what he makes until it holds up.
+- Where are you based? Hubballi (Hubli), Karnataka, India. He works with clients anywhere.
 
 ## Contact
 
 - [Email](mailto:tushitaudi666@gmail.com)
 - [LinkedIn](https://www.linkedin.com/in/tushitaudi)
 - [GitHub](https://github.com/Tushit-exe)
+- [CV](https://tushitaudi.com/Tushit-Audi-CV.pdf)
 
 ## Optional
 
-- [Privacy Policy](https://tushitaudi.com/privacy.html)
+- [Privacy](https://tushitaudi.com/privacy.html)
 - [Terms](https://tushitaudi.com/terms.html)
