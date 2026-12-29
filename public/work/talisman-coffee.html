@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Talisman Coffee | Café manager dashboard (concept)</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -59,6 +60,9 @@ button{cursor:pointer}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 40px 0;color:var(--dim);font-size:13px}
 .m-brand{display:none;font-family:var(--serif);font-size:18px;color:var(--crema);margin-right:10px}
 .badge{border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--chicory);font-size:12px;white-space:nowrap}
+a.badge{color:inherit;text-decoration:none}
+a.badge u{text-underline-offset:3px}
+@media(max-width:600px){.topline{min-width:0}.topline .tools{min-width:0}a.badge{white-space:normal;border:0;padding:4px 0;text-align:right;text-wrap:balance}}
 .view{padding:16px 40px 64px;max-width:1240px}
 .view[hidden]{display:none}
 .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
@@ -414,7 +418,7 @@ table.data{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
     <div class="topline">
       <span class="m-brand">The Talisman</span><span id="clock"></span>
       <div class="tools">
-        <span class="badge">Concept build with sample data</span>
+        <a class="badge" href="/#work" target="_top">Concept with sample data. <u>Back to portfolio</u></a>
         <button class="bell" id="bellBtn" aria-haspopup="true" aria-expanded="false" aria-label="Notifications">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
           <span class="bell-dot" id="bellDot" hidden>0</span>

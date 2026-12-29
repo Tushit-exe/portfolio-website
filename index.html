@@ -2,719 +2,139 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tushit Audi — Web Developer &amp; Automation Specialist</title>
-  <meta name="description" content="Tushit Audi is a Web Developer &amp; Automation Specialist building high-performance web applications, n8n workflow automations, SaaS platforms, and mobile apps.">
-  
-  <!-- OpenGraph & Social Metadata -->
-  <meta property="og:title" content="Tushit Audi — Web Developer &amp; Automation Specialist">
-  <meta property="og:description" content="Custom web applications, n8n workflow automations, SaaS platforms, and mobile apps engineered for impact.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tushit Audi | Full stack developer</title>
+  <meta name="description" content="Full stack developer in Hubballi, India. I build mobile apps, web apps, websites and automations. See a free prototype before you pay.">
+  <link rel="canonical" href="https://tushitaudi.com/">
+  <meta name="theme-color" content="#070608">
+
+  <meta property="og:title" content="Tushit Audi | Full stack developer">
+  <meta property="og:description" content="I build apps, websites and automations, from the screen you tap to the server behind it. See a free prototype before you pay.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://tushitaudi.com">
+  <meta property="og:url" content="https://tushitaudi.com/">
   <meta property="og:image" content="https://tushitaudi.com/assets/og-image.png">
+  <meta property="og:image:alt" content="Tushit Audi in a black suit, lit in red, in front of his name">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tushit Audi — Web Developer &amp; Automation Specialist">
-  <meta name="twitter:description" content="Custom web applications, n8n workflow automations, SaaS platforms, and mobile apps engineered for impact.">
-  <meta name="twitter:image" content="https://tushitaudi.com/assets/og-image.png">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="alternate icon" href="/favicon.svg">
-  
-  <!-- Google Fonts: Syne (Editorial/Fashion display) & Inter (Minimal Body/Labels) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
-  
+  <link rel="preload" href="/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/src/style.css">
-  <!-- Structured Data (JSON-LD) for SEO/GEO/AEO -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Tushit Audi","url":"https://tushitaudi.com","image":"https://tushitaudi.com/assets/og-image.png","jobTitle":"Web Developer & Automation Specialist","description":"Web Developer & Automation Specialist building high-performance web applications, n8n workflow automations, SaaS platforms, and mobile apps.","email":"mailto:tushitaudi@gmail.com","worksFor":{"@type":"Organization","name":"The Talisman","url":"https://the-talisman-v02.vercel.app"},"sameAs":["https://github.com/Tushit-exe","https://www.linkedin.com/in/tushitaudi"],"knowsAbout":["Web Development","Vite","GSAP Animations","Canvas Rendering","n8n Workflow Automation","Full-Stack Development","Mobile App Development"],"address":{"@type":"PostalAddress","addressLocality":"Hubli","addressRegion":"Karnataka","addressCountry":"IN"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tushit Audi — Web Developer & Automation Specialist","url":"https://tushitaudi.com","author":{"@type":"Person","name":"Tushit Audi"}}</script>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Tushit Audi","url":"https://tushitaudi.com","image":"https://tushitaudi.com/assets/og-image.png","jobTitle":"Full Stack Developer","description":"Full stack developer building mobile apps, web apps, websites and automations for small businesses.","email":"mailto:tushitaudi666@gmail.com","sameAs":["https://github.com/Tushit-exe","https://www.linkedin.com/in/tushitaudi"],"knowsAbout":["Mobile App Development","Web App Development","Web Development","n8n Workflow Automation","JavaScript","PostgreSQL","Supabase"],"address":{"@type":"PostalAddress","addressLocality":"Hubballi","addressRegion":"Karnataka","addressCountry":"IN"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tushit Audi","url":"https://tushitaudi.com","author":{"@type":"Person","name":"Tushit Audi"}}</script>
 </head>
-<body class="editorial-theme">
+<body>
+  <a href="#work" class="skip-link">Skip to content</a>
 
-  <!-- Matte Grain Texture Overlay -->
-  <div class="grain-overlay" aria-hidden="true"></div>
-
-  <!-- Toast Feedback Container for Success/Error Notifications -->
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
-
-  <!-- Mobile Navigation Drawer Overlay -->
-  <div id="mobile-menu-drawer" class="mobile-menu-drawer" aria-hidden="true">
-    <div class="mobile-drawer-header">
-      <a href="#hero-viewport" class="mobile-drawer-logo">TA</a>
-      <button id="mobile-menu-close" class="mobile-menu-close" aria-label="Close menu">&times;</button>
-    </div>
-    <nav class="mobile-drawer-nav">
-      <a href="#work" class="mobile-drawer-link"><span class="nav-num">01</span> WORK</a>
-      <a href="#about" class="mobile-drawer-link"><span class="nav-num">02</span> ABOUT</a>
-      <a href="#services" class="mobile-drawer-link"><span class="nav-num">03</span> HOW WE WORK</a>
-      <a href="#contact" class="mobile-drawer-link"><span class="nav-num">04</span> CONTACT</a>
+  <header id="site-header" class="site-header">
+    <a href="#top" class="logo" aria-label="Tushit Audi, back to top">Tushit</a>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <div class="mobile-drawer-footer">
-      <a href="mailto:tushitaudi@gmail.com" class="mobile-drawer-email">tushitaudi@gmail.com</a>
-    </div>
-  </div>
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </header>
 
-  <!-- Preloader Screen (Multi-Language "Hello" with Slats Shutter Reveal) -->
-  <div id="preloader" class="preloader">
-    <!-- Vertical Shutter Slats Background -->
-    <div class="preloader-slats" aria-hidden="true">
-      <div class="preloader-slat"></div>
-      <div class="preloader-slat"></div>
-      <div class="preloader-slat"></div>
-      <div class="preloader-slat"></div>
-      <div class="preloader-slat"></div>
-      <div class="preloader-slat"></div>
-    </div>
-
-    <!-- Preloader Content Layer -->
-    <div class="preloader-content">
-      <p id="preloader-text" class="preloader-text">Hello</p>
-    </div>
-  </div>
-
-  <!-- Main Content Wrapper -->
-  <main id="app">
-    
-    <!-- Hero Scroll Container (provides height for scroll-driven animation) -->
-    <div id="hero-scroll-container" class="hero-scroll-container">
-      
-      <!-- Sticky Hero Viewport -->
-      <section id="hero-viewport" class="hero-viewport">
-        
-        <!-- Top Navigation Bar (Floats during 118 frames, scrolls away with Hero page) -->
-        <nav class="top-nav-bar">
-          <div class="top-nav-container">
-            <!-- Top-Left Header Group: TA Logo + Status Dot + Available for 2026 Projects -->
-            <div class="nav-brand-group">
-              <a href="#hero-viewport" id="nav-logo" class="nav-logo" aria-label="Tushit Audi Portfolio Home">TA</a>
-              <div class="nav-status-badge">
-                <span class="status-dot"></span>
-                <span class="nav-status-text">AVAILABLE FOR 2026 PROJECTS</span>
-              </div>
-            </div>
-
-            <!-- Top-Right Navigation Links (Desktop) -->
-            <div class="nav-links">
-              <a href="#work" class="nav-link"><span class="nav-num">01</span> WORK</a>
-              <a href="#about" class="nav-link"><span class="nav-num">02</span> ABOUT</a>
-              <a href="#services" class="nav-link"><span class="nav-num">03</span> HOW WE WORK</a>
-              <a href="#contact" class="nav-link"><span class="nav-num">04</span> CONTACT</a>
-            </div>
-
-            <!-- Mobile Hamburger Toggle Button -->
-            <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="Toggle navigation menu">
-              <span></span>
-              <span></span>
-            </button>
-          </div>
-        </nav>
-        <div class="hero-canvas-wrapper" id="hero-canvas-wrapper">
-          <canvas id="hero-canvas" class="hero-canvas"></canvas>
+  <main>
+    <!-- Tall track: the hero sticks while scrolling plays the turn (src/hero.js) -->
+    <div id="top" class="hero-track">
+      <section class="hero" aria-label="Introduction">
+        <canvas id="turn" class="turn" aria-hidden="true"></canvas>
+        <div id="front" class="front">
+          <img src="/assets/front.webp" alt="Tushit Audi in a black suit and sunglasses against a dark red backdrop" width="1600" height="900" fetchpriority="high">
         </div>
-
-        <!-- Hero Content Grid Overlay (12-Column Editorial Layout) -->
-        <div class="hero-overlay-grid">
-          <div class="hero-overlay-container">
-            
-            <!-- LEFT COLUMN: Stacked Name, Subtitle, & CTAs -->
-            <div class="hero-left-col">
-              <div class="hero-name-block">
-                <h1 class="hero-name-title">
-                  <span class="name-mask"><span class="name-line">TUSHIT</span></span>
-                  <span class="name-mask"><span class="name-line">AUDI</span></span>
-                </h1>
-              </div>
-
-              <!-- Action CTAs Stacked in Left Column -->
-              <div class="hero-action-group">
-                <div class="hero-btn-row">
-                  <a href="#work" id="btn-view-work" class="btn-solid">
-                    <span>VIEW WORK</span>
-                  </a>
-                  <a href="#contact" id="btn-get-touch" class="btn-link">
-                    <span>GET IN TOUCH</span>
-                    <svg class="btn-link-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M1 8H15M15 8L8 1M15 8L8 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- RIGHT COLUMN: Capabilities Minimal Editorial Index List -->
-            <div class="hero-right-col">
-              <div class="capabilities-card">
-                <div class="capabilities-card-header">
-                  <span class="capabilities-title">CAPABILITIES</span>
-                </div>
-                <div class="capabilities-card-list" id="hero-skills-row">
-                  <div class="capability-item" data-threshold="0.05">
-                    <span class="cap-label">WEBSITES</span>
-                  </div>
-                  <div class="capability-item" data-threshold="0.20">
-                    <span class="cap-label">AUTOMATION</span>
-                  </div>
-                  <div class="capability-item" data-threshold="0.35">
-                    <span class="cap-label">SAAS</span>
-                  </div>
-                  <div class="capability-item" data-threshold="0.50">
-                    <span class="cap-label">APPS</span>
-                  </div>
-                  <div class="capability-item" data-threshold="0.65">
-                    <span class="cap-label">INTERACTION DESIGN</span>
-                  </div>
-                  <div class="capability-item" data-threshold="0.80">
-                    <span class="cap-label">SEO & GROWTH</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
+        <div class="hero-content">
+          <div class="hero-intro">
+            <p class="hero-role">Full stack developer</p>
+            <h1 class="hero-title">Apps, websites <br>and automations.</h1>
           </div>
+          <div class="hero-offer">
+            <p class="hero-promise">See it before you pay.</p>
+            <a href="#contact" id="btn-get-touch" class="hero-cta"><span>Get a free prototype
+              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 9 1M2.5 1H9v6.5"/></svg></span></a>
+          </div>
+          <div class="hero-links">
+            <a href="https://github.com/Tushit-exe" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://linkedin.com/in/tushitaudi" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+          <button type="button" id="btn-hurry" data-hurry class="hero-hurry">In a hurry?</button>
         </div>
-
-      </section>
-    </div>
-
-    <!-- SECTION 1: LIVE SKILL TICKER (FULL WIDTH INVERTED STRIP) -->
-    <section class="ticker-section">
-      <div class="ticker-wrapper">
-        <!-- Row 1: Leftward Scroll -->
-        <div class="ticker-row ticker-row-left">
-          <div class="ticker-track">
-            <span>AI-ASSISTED DEVELOPMENT &#x25C6; WEB APPLICATIONS &#x25C6; WORKFLOW AUTOMATION &#x25C6; N8N SPECIALIST &#x25C6; RAPID PROTOTYPING &#x25C6; FULL-STACK BUILDER &#x25C6;&nbsp;</span>
-            <span>AI-ASSISTED DEVELOPMENT &#x25C6; WEB APPLICATIONS &#x25C6; WORKFLOW AUTOMATION &#x25C6; N8N SPECIALIST &#x25C6; RAPID PROTOTYPING &#x25C6; FULL-STACK BUILDER &#x25C6;&nbsp;</span>
-          </div>
-        </div>
-        <!-- Row 2: Rightward Scroll -->
-        <div class="ticker-row ticker-row-right">
-          <div class="ticker-track">
-            <span>PROBLEM SOLVER &#x25C6; FAST ITERATION &#x25C6; PRODUCT THINKER &#x25C6; AUTOMATION-FIRST &#x25C6; CREATIVE BUILDER &#x25C6; SELF-TAUGHT ENGINEER &#x25C6;&nbsp;</span>
-            <span>PROBLEM SOLVER &#x25C6; FAST ITERATION &#x25C6; PRODUCT THINKER &#x25C6; AUTOMATION-FIRST &#x25C6; CREATIVE BUILDER &#x25C6; SELF-TAUGHT ENGINEER &#x25C6;&nbsp;</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 FULL-VIEWPORT EDITORIAL PAGES WRAPPER -->
-    <div class="pages-wrapper">
-      
-      <!-- PAGE 1: ABOUT ME (BENTO GRID LAYOUT) -->
-      <section id="about" class="editorial-section about-section full-page-section">
-        <div class="section-container">
-          
-          <div class="eyebrow-container">
-            <span class="eyebrow-text">ABOUT ME</span>
-            <div class="eyebrow-line"></div>
-          </div>
-
-          <h2 class="section-display-title">ENGINEERED FOR IMPACT.</h2>
-
-          <div class="bento-about-grid">
-            
-            <!-- CARD 1: PROFILE & BIO -->
-            <article class="bento-card bento-card-profile">
-              <div class="bento-profile-header">
-                <div class="bento-avatar">
-                  <span>TA</span>
-                </div>
-                <div class="bento-profile-meta">
-                  <h3 class="bento-author-name">Tushit Audi</h3>
-                </div>
-              </div>
-              <p class="bento-profile-bio">
-                I'm a builder who leverages AI-assisted development and workflow automation to ship real, production-grade web applications at lightspeed. From sleek user interfaces to complex background automations, I focus on shipping software that drives real impact.
-              </p>
-            </article>
-
-            <!-- CARD 2: FLEXIBLE WITH TIMEZONES & DOTTED GLOBE -->
-            <article class="bento-card bento-card-globe">
-              <div class="bento-card-eyebrow">FLEXIBLE WITH TIMEZONES</div>
-              <h3 class="bento-card-title">Based in Hubli, <span class="text-muted-inline">available globally.</span></h3>
-              <div class="bento-globe-wrapper">
-                <canvas id="bento-globe-canvas" width="280" height="280"></canvas>
-              </div>
-            </article>
-
-            <!-- CARD 3: SERVICES & CAPABILITIES -->
-            <article class="bento-card bento-card-services">
-              <div class="bento-card-header-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                  <polyline points="2 17 12 22 22 17"></polyline>
-                  <polyline points="2 12 12 17 22 12"></polyline>
-                </svg>
-                <span class="bento-card-eyebrow-text">WHAT CAN I DO FOR YOU</span>
-              </div>
-              <div class="bento-services-list">
-                <div class="bento-service-item">
-                  <span class="bento-service-num">01</span>
-                  <span class="bento-service-name">WEB DEVELOPMENT</span>
-                </div>
-                <div class="bento-service-item">
-                  <span class="bento-service-num">02</span>
-                  <span class="bento-service-name">AUTOMATION WORKFLOW</span>
-                </div>
-                <div class="bento-service-item">
-                  <span class="bento-service-num">03</span>
-                  <span class="bento-service-name">FULL-STACK SOLUTIONS</span>
-                </div>
-                <div class="bento-service-item">
-                  <span class="bento-service-num">04</span>
-                  <span class="bento-service-name">MOBILE APPS</span>
-                </div>
-                <div class="bento-service-item">
-                  <span class="bento-service-num">05</span>
-                  <span class="bento-service-name">GOOGLE RANKING & GROWTH</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- CARD 4: AVAILABILITY & CTA -->
-            <article class="bento-card bento-card-cta">
-              <div class="bento-status-pill">
-                <span class="status-dot"></span>
-                <span>AVAILABLE FOR 2026 PROJECTS</span>
-              </div>
-              <h3 class="bento-cta-headline">GOT AN IDEA?<br><span class="bento-cta-accent">LET'S SHIP IT.</span></h3>
-              <p class="bento-cta-sub">Turning complex ideas into production-ready software.</p>
-              <div class="bento-cta-actions">
-                <a href="#contact" class="btn-solid bento-btn-resume">
-                  <span>GET IN TOUCH</span>
-                  <svg class="btn-link-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M1 8H15M15 8L8 1M15 8L8 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </a>
-              </div>
-            </article>
-
-            <!-- CARD 5: FLOATING ANALOG WATCH / CLOCK WIDGET -->
-            <article class="bento-card bento-card-clock" aria-label="Analog Watch Widget">
-              <div class="bento-clock-centerpiece" id="bento-clock-container"></div>
-            </article>
-
-            <!-- CARD 6: MINDSET QUOTE CARD -->
-            <article class="bento-card bento-card-quote">
-              <div class="bento-quote-watermark">“</div>
-              <p class="bento-quote-body">"You can't defeat a person who believes that even their failures are a blessing from God."</p>
-              <div class="bento-quote-author">— ANDREW TATE</div>
-            </article>
-
-          </div>
-
+        <!-- What's on the laptop: a Mac-style desktop with the projects on it. hero.js loads it. -->
+        <div id="desktop" class="desktop" inert>
+          <iframe title="Desktop with my projects" data-awake="no" allow="fullscreen; clipboard-write"></iframe>
         </div>
       </section>
-
-      <!-- PAGE 2: HOW WE WORK (PROCESS TIMELINE) -->
-      <section id="services" class="editorial-section process-section full-page-section">
-        <div class="section-container">
-          
-          <!-- Header -->
-          <header class="process-header">
-            <div class="eyebrow-container">
-              <span class="eyebrow-text">HOW WE WORK</span>
-              <div class="eyebrow-line"></div>
-            </div>
-
-            <div class="process-header-content">
-              <h2 class="section-display-title process-title">
-                IDEA TO LAUNCH.<br>ZERO PRESSURE.
-              </h2>
-              <p class="process-subheading">
-                A simple, transparent process built around you. You only move forward when you're ready.
-              </p>
-            </div>
-          </header>
-
-          <!-- Process Timeline Container -->
-          <div class="process-timeline-wrapper" id="process-timeline-wrapper">
-            
-            <!-- SVG Path Track & Animated Progress Line -->
-            <svg class="process-line-svg" aria-hidden="true" preserveAspectRatio="none">
-              <path id="process-track-path" class="process-track-path" d="" />
-              <path id="process-progress-path" class="process-progress-path" d="" />
-              <circle id="process-head-glow" class="process-head-glow" r="14" cx="-100" cy="-100" />
-              <circle id="process-head-dot" class="process-head-dot" r="5" cx="-100" cy="-100" />
-            </svg>
-
-            <ol class="process-steps-list">
-              <!-- Step 1 -->
-              <li class="process-step-item step-left" data-step="1">
-                <div class="process-numeral">01</div>
-                <div class="process-node-wrapper">
-                  <div class="process-node-ring"></div>
-                  <div class="process-node-dot"></div>
-                  <div class="process-connector"></div>
-                </div>
-                <article class="process-card">
-                  <div class="process-card-header">
-                    <h3 class="process-card-title">Discovery Call</h3>
-                  </div>
-                  <p class="process-card-subtitle">A quick conversation to understand your vision.</p>
-                  <ul class="process-bullet-list">
-                    <li>
-                      <svg class="bullet-check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>We listen and ask the right questions</span>
-                    </li>
-                    <li>
-                      <svg class="bullet-check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>No pressure, no commitment</span>
-                    </li>
-                  </ul>
-                </article>
-              </li>
-
-              <!-- Step 2 -->
-              <li class="process-step-item step-right" data-step="2">
-                <div class="process-numeral">02</div>
-                <div class="process-node-wrapper">
-                  <div class="process-node-ring"></div>
-                  <div class="process-node-dot"></div>
-                  <div class="process-connector"></div>
-                </div>
-                <article class="process-card">
-                  <div class="process-card-header">
-                    <h3 class="process-card-title">Zero-Pressure Consultation</h3>
-                  </div>
-                  <p class="process-card-subtitle">Honest feedback, no sales pitch.</p>
-                  <ul class="process-bullet-list">
-                    <li>
-                      <svg class="bullet-check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>We tell you exactly what's possible</span>
-                    </li>
-                    <li>
-                      <svg class="bullet-check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>Realistic scope, timeline and expectations</span>
-                    </li>
-                  </ul>
-                </article>
-              </li>
-
-              <!-- Step 3 (With Badge) -->
-              <li class="process-step-item step-left" data-step="3">
-                <div class="process-numeral">03</div>
-                <div class="process-node-wrapper">
-                  <div class="process-node-ring"></div>
-                  <div class="process-node-dot"></div>
-                  <div class="process-connector"></div>
-                </div>
-                <article class="process-card">
-                  <div class="process-card-header">
-                    <h3 class="process-card-title">Free Custom Prototype</h3>
-                    <span class="process-badge">24 HRS · FREE</span>
-                  </div>
-                  <p class="process-card-subtitle">See your idea come to life.</p>
-                  <ul class="process-bullet-list">
-                    <li>
-                      <svg class="bullet-check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>Delivered within 24 hours</span>
-                    </li>
-                    <li>
-                      <svg class="bullet-check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>Completely free to review</span>
-                    </li>
-                  </ul>
-                </article>
-              </li>
-
-              <!-- Step 4 -->
-              <li class="process-step-item step-right" data-step="4">
-                <div class="process-numeral">04</div>
-                <div class="process-node-wrapper">
-                  <div class="process-node-ring"></div>
-                  <div class="process-node-dot"></div>
-                  <div class="process-connector"></div>
-                </div>
-                <article class="process-card">
-                  <div class="process-card-header">
-                    <h3 class="process-card-title">You Decide</h3>
-                  </div>
-                  <p class="process-card-subtitle">No obligations, no questions asked.</p>
-                  <ul class="process-bullet-list">
-                    <li>
-                      <svg class="bullet-check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>Not right? We part ways professionally</span>
-                    </li>
-                    <li>
-                      <svg class="bullet-check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>Love it? We move forward together</span>
-                    </li>
-                  </ul>
-                </article>
-              </li>
-
-              <!-- Step 5 (With Badge) -->
-              <li class="process-step-item step-left" data-step="5">
-                <div class="process-numeral">05</div>
-                <div class="process-node-wrapper">
-                  <div class="process-node-ring"></div>
-                  <div class="process-node-dot"></div>
-                  <div class="process-connector"></div>
-                </div>
-                <article class="process-card">
-                  <div class="process-card-header">
-                    <h3 class="process-card-title">Full Delivery</h3>
-                    <span class="process-badge">5 DAYS</span>
-                  </div>
-                  <p class="process-card-subtitle">Your complete website, fully functional.</p>
-                  <ul class="process-bullet-list">
-                    <li>
-                      <svg class="bullet-check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>Built and launched in 5 days</span>
-                    </li>
-                    <li>
-                      <svg class="bullet-check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>Ready for real customers from day one</span>
-                    </li>
-                  </ul>
-                </article>
-              </li>
-            </ol>
-
-            <!-- Closing CTA Block -->
-            <div class="process-cta-block" id="process-cta-block">
-              <h3 class="process-cta-title">Ready to see your idea live?</h3>
-              <a href="#contact" class="btn-solid process-cta-btn">
-                <span>BOOK A DISCOVERY CALL</span>
-                <svg class="btn-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M1 8H15M15 8L8 1M15 8L8 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      <!-- PAGE 3: FEATURED PROJECTS & AUTOMATIONS -->
-      <section id="work" class="editorial-section projects-section dark-band full-page-section">
-        <div class="section-container">
-          
-          <div class="eyebrow-container eyebrow-light">
-            <span class="eyebrow-text">SELECTED WORKS</span>
-            <div class="eyebrow-line"></div>
-          </div>
-
-          <h2 class="section-display-title text-light">FEATURED PROJECTS & AUTOMATIONS.</h2>
-
-          <div class="projects-grid">
-            
-            <!-- Project Card 1 -->
-            <article class="project-card">
-              <div class="project-thumb-frame project-folder">
-                <div class="project-tab">
-                  <div class="project-card-header">
-                    <span class="project-tab-num">01</span>
-                    <span class="project-category-badge">HOSPITALITY / SAAS</span>
-                    <span class="project-status-dot">CONCEPT BUILD</span>
-                  </div>
-                  <span class="project-tab-arrow" aria-hidden="true">&#8599;</span>
-                </div>
-                <div class="preview-window">
-                  <div class="preview-chrome">
-                    <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                    <span class="chrome-url">talismancoffee.app/today</span>
-                  </div>
-                  <div class="preview-shot-wrap">
-                    <img src="/work/previews/talisman-coffee.jpg" alt="The Talisman Coffee dashboard, today view" class="preview-shot" loading="lazy" width="800" height="500" />
-                  </div>
-                </div>
-              </div>
-              <div class="project-info">
-                <h3 class="project-title">The Talisman Coffee</h3>
-                <p class="project-desc">A full cafe operations dashboard &mdash; live floor plan, order board, reservations, and guest CRM, plus Alfred, an AI concierge that handles WhatsApp bookings automatically.</p>
-                <div class="project-tags">
-                  <span class="tag">VANILLA JS</span>
-                  <span class="tag">CSS GRID</span>
-                  <span class="tag">AI CONCIERGE</span>
-                </div>
-                <a href="/work/talisman-coffee.html" target="_blank" rel="noopener" class="project-link">
-                  <span>VIEW PROJECT</span>
-                  <span class="link-arrow">&rarr;</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Project Card 2 -->
-            <article class="project-card">
-              <div class="project-thumb-frame project-folder">
-                <div class="project-tab">
-                  <div class="project-card-header">
-                    <span class="project-tab-num">02</span>
-                    <span class="project-category-badge">AUTOMATION / N8N</span>
-                    <span class="project-status-dot">INTERNAL TOOL</span>
-                  </div>
-                  <span class="project-tab-arrow" aria-hidden="true">&#8599;</span>
-                </div>
-                <div class="preview-window">
-                  <div class="preview-chrome">
-                    <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                    <span class="chrome-url">n8n &middot; internal canvas</span>
-                  </div>
-                  <div class="preview-shot-wrap">
-                    <img src="/work/previews/lead-finder.jpg" alt="Lean-Mean Lead Finder Machine workflow canvas" class="preview-shot" loading="lazy" width="800" height="500" />
-                  </div>
-                </div>
-              </div>
-              <div class="project-info">
-                <h3 class="project-title">Lean-Mean Lead Finder Machine</h3>
-                <p class="project-desc">An automated pipeline that finds local businesses via the Google Places API, scrapes each site for a contact email, dedupes against existing records, and pushes only qualified leads into Supabase &mdash; on a daily schedule or on demand.</p>
-                <div class="project-tags">
-                  <span class="tag">N8N</span>
-                  <span class="tag">GOOGLE PLACES API</span>
-                  <span class="tag">SUPABASE</span>
-                </div>
-                <span class="project-link is-static">
-                  <span>INTERNAL TOOL &mdash; NOT PUBLIC</span>
-                </span>
-              </div>
-            </article>
-
-            <!-- Project Card 3 -->
-            <article class="project-card">
-              <div class="project-thumb-frame project-folder">
-                <div class="project-tab">
-                  <div class="project-card-header">
-                    <span class="project-tab-num">03</span>
-                    <span class="project-category-badge">AUTOMATION AGENCY</span>
-                    <span class="project-status-dot">LIVE DEPLOYMENT</span>
-                  </div>
-                  <span class="project-tab-arrow" aria-hidden="true">&#8599;</span>
-                </div>
-                <div class="preview-window">
-                  <div class="preview-chrome">
-                    <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                    <span class="chrome-url">thetalisman.io</span>
-                  </div>
-                  <div class="preview-shot-wrap">
-                    <img src="/work/previews/the-talisman.jpg" alt="The Talisman landing page hero" class="preview-shot" loading="lazy" width="800" height="500" />
-                  </div>
-                </div>
-              </div>
-              <div class="project-info">
-                <h3 class="project-title">The Talisman</h3>
-                <p class="project-desc">A single-page lead-capture site for an AI automation agency, built to turn visitors into booked "Automation Audit" calls with a calm, no-hype B2B tone.</p>
-                <div class="project-tags">
-                  <span class="tag">REACT</span>
-                  <span class="tag">TYPESCRIPT</span>
-                  <span class="tag">TAILWIND CSS</span>
-                </div>
-                <a href="https://the-talisman-v02.vercel.app" target="_blank" rel="noopener" class="project-link">
-                  <span>VIEW PROJECT</span>
-                  <span class="link-arrow">&rarr;</span>
-                </a>
-              </div>
-            </article>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 4: GET IN TOUCH & FOOTER -->
-      <section id="contact" class="editorial-section contact-section full-page-section">
-        <div class="section-container">
-          
-          <div class="eyebrow-container">
-            <span class="eyebrow-text">GET IN TOUCH</span>
-            <div class="eyebrow-line"></div>
-          </div>
-
-          <div class="contact-hero-content">
-            <h2 class="contact-display-headline">LET'S BUILD SOMETHING REAL.</h2>
-            <p class="contact-subtext">Have a web project, landing page, or workflow automation in mind? Let's turn ideas into high-performance software.</p>
-            
-            <div class="contact-btn-row">
-              <button id="btn-open-contact-modal" class="btn-solid btn-contact-lg" aria-label="Open contact form">
-                <span>GET IN TOUCH</span>
-                <svg class="btn-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 8H15M15 8L8 1M15 8L8 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </button>
-              <button id="btn-copy-email" class="btn-outline btn-contact-lg" aria-label="Copy email address to clipboard">
-                <span>COPY EMAIL</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <footer class="footer-bar">
-            <div class="footer-socials">
-              <a href="https://github.com/Tushit-exe" target="_blank" rel="noopener" class="footer-social-link">GITHUB</a>
-              <a href="https://linkedin.com/in/tushitaudi" target="_blank" rel="noopener" class="footer-social-link">LINKEDIN</a>
-              <a href="mailto:tushitaudi@gmail.com" class="footer-social-link">EMAIL</a>
-              <a href="/privacy.html" class="footer-social-link">PRIVACY</a>
-              <a href="/terms.html" class="footer-social-link">TERMS</a>
-            </div>
-            <div class="footer-copy">
-              &copy; <span id="copyright-year">2026</span> TUSHIT AUDI. ALL RIGHTS RESERVED.
-            </div>
-          </footer>
-
-        </div>
-      </section>
-
+      <!-- Scrolling through this height is the time the desktop stays put -->
+      <div id="desktop-hold" class="desktop-hold"></div>
     </div>
-
   </main>
 
-  <!-- Interactive Contact Form Modal (with Client Validation & Honeypot Anti-Spam) -->
-  <div id="contact-modal" class="modal-overlay" aria-hidden="true">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 class="modal-title">SEND A MESSAGE</h3>
-        <button id="modal-close-btn" class="modal-close" aria-label="Close modal">&times;</button>
+  <dialog id="hurry" class="hurry" aria-labelledby="hurry-title">
+    <button type="button" class="hurry-close" data-close aria-label="Close">&times;</button>
+    <h2 id="hurry-title">The short version</h2>
+    <p>I'm a full stack developer. I build mobile apps, web apps, websites and automations. See a free prototype before you pay. For a website, that takes 24 hours.</p>
+    <ul>
+      <li><a href="https://only-gains-eight.vercel.app" target="_blank" rel="noopener">Only Gains</a><span>Offline gym app with a camera pushup counter</span></li>
+      <li><a href="https://nodyquest.tushitaudi.com" target="_blank" rel="noopener">Nody Quest</a><span>Browser game that teaches automation</span></li>
+      <li><a href="/work/talisman-coffee.html">Talisman Coffee</a><span>Cafe dashboard concept</span></li>
+    </ul>
+    <p class="hurry-links">
+      <a href="mailto:tushitaudi666@gmail.com" class="btn btn-primary">Email me</a>
+      <a href="/Tushit-Audi-CV.pdf" download="Tushit_Audi_CV.pdf" class="btn btn-secondary">Download CV</a>
+    </p>
+    <p class="hurry-links">
+      <a href="https://linkedin.com/in/tushitaudi" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Tushit-exe" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </dialog>
+
+  <!-- "Get a free prototype" and Contact open this -->
+  <dialog id="contact" class="hurry" aria-labelledby="contact-title">
+    <button type="button" class="hurry-close" data-close aria-label="Close">&times;</button>
+    <h2 id="contact-title">What do you want built?</h2>
+    <p>A few lines are enough. I'll reply by email with questions or a first idea.</p>
+    <p class="contact-direct">
+      <a href="mailto:tushitaudi666@gmail.com">tushitaudi666@gmail.com</a>
+      <button type="button" id="btn-copy-email" class="btn-text">Copy</button>
+    </p>
+
+    <form id="contact-form" class="contact-form" novalidate>
+      <div class="field">
+        <label for="form-name">Your name</label>
+        <input type="text" id="form-name" name="name" autocomplete="name" aria-describedby="name-error" required>
+        <p class="field-error" id="name-error"></p>
       </div>
-      <form id="contact-form" class="modal-form" novalidate>
-        <!-- Honeypot Anti-Spam Field (hidden from real users) -->
-        <input type="text" name="b_website_hp" id="b_website_hp" style="display:none !important;" tabindex="-1" autocomplete="off">
-
-        <div class="form-group">
-          <label for="form-name" class="form-label">YOUR NAME *</label>
-          <input type="text" id="form-name" name="name" class="form-input" placeholder="e.g. Alex Johnson" required>
-          <span class="form-error-text" id="name-error"></span>
-        </div>
-
-        <div class="form-group">
-          <label for="form-email" class="form-label">EMAIL ADDRESS *</label>
-          <input type="email" id="form-email" name="email" class="form-input" placeholder="alex@company.com" required>
-          <span class="form-error-text" id="email-error"></span>
-        </div>
-
-        <div class="form-group">
-          <label for="form-message" class="form-label">PROJECT DETAILS *</label>
-          <textarea id="form-message" name="message" class="form-input form-textarea" rows="4" placeholder="Tell me about your website or automation project..." required></textarea>
-          <span class="form-error-text" id="message-error"></span>
-        </div>
-
-        <button type="submit" class="btn-solid btn-submit-form">
-          <span>SEND MESSAGE</span>
-          <svg class="btn-link-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M1 8H15M15 8L8 1M15 8L8 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Cookie Consent Banner -->
-  <div id="cookie-banner" class="cookie-banner" aria-live="polite">
-    <div class="cookie-banner-content">
-      <p class="cookie-banner-text">
-        We use essential cookies and privacy-friendly analytics to enhance site performance.
-      </p>
-      <div class="cookie-banner-actions">
-        <button id="btn-cookie-decline" class="cookie-btn cookie-decline">DECLINE</button>
-        <button id="btn-cookie-accept" class="cookie-btn cookie-accept">ACCEPT</button>
+      <div class="field">
+        <label for="form-email">Your email</label>
+        <input type="email" id="form-email" name="email" autocomplete="email" inputmode="email" aria-describedby="email-error" required>
+        <p class="field-error" id="email-error"></p>
       </div>
-    </div>
-  </div>
+      <div class="field">
+        <label for="form-message">What you need</label>
+        <textarea id="form-message" name="message" rows="5" aria-describedby="message-error" required></textarea>
+        <p class="field-error" id="message-error"></p>
+      </div>
+      <div class="field-trap" aria-hidden="true"><label for="form-website">Leave this empty</label><input type="text" id="form-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" id="form-submit" class="btn btn-primary">Continue in email</button>
+      <p class="form-note" id="form-note">This opens your email app with the message filled in.</p>
+      <p class="form-legal"><a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a></p>
 
+      <p id="form-sent" class="form-handoff" role="status" hidden><strong>Sent.</strong> I'll reply to your email.</p>
+
+      <!-- A mailto link can't report whether an email app opened, so say what to
+           expect and offer a fallback. -->
+      <div id="form-handoff" class="form-handoff" role="status" hidden>
+        <p><strong>One step left: press send in your email app.</strong> If it didn't open, copy your message and email it to me instead.</p>
+        <button type="button" id="btn-copy-message" class="btn btn-secondary">Copy message</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

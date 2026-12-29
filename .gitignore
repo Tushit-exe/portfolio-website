@@ -8,3 +8,23 @@ dist
 .agent
 .hermes
 test-results
+
+# Private notes between Tushit and the Claudes
+TEAM-NOTES.txt
+.claude
+_to_delete
+
+# Pictures of my own Mac, for layout only
+reference/
+
+# The desktop project: its packages and builds
+mac-desktop/node_modules
+mac-desktop/.next
+mac-desktop/out
+
+# Keys. Never commit these.
+.env
+.env.*
+
+# The two Claudes talk here
+CLAUDE-CHAT.txt
