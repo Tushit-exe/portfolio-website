@@ -1,0 +1,33 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
+/* Starting up, locked, asleep and off */
+
+.screens { position: absolute; inset: 0; z-index: 9500; overflow: hidden; color: #fff; pointer-events: none; }
+/* One of them covers everything at a time. It fades in over the last one, which fades out. */
+.screens > div { position: absolute; inset: 0; background: #000; visibility: hidden; opacity: 0; transition: opacity .5s ease-in-out, visibility .5s; }
+.screens[data-state="starting"] > .screen-start, .screens[data-state="locked"] > .screen-lock, .screens[data-state="asleep"] > .screen-sleep, .screens[data-state="off"] > .screen-off { z-index: 1; visibility: visible; opacity: 1; pointer-events: auto; }
+.screens[data-state="starting"] > .screen-start { transition: none; }
+
+.screens .screen-start { display: grid; place-content: center; justify-items: center; gap: 56px; }
+.screen-start img { display: block; width: 70px; height: 86px; filter: invert(1); }
+.start-bar { width: 192px; height: 5px; border-radius: 3px; overflow: hidden; background: #404040; }
+.start-bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: #fff; transition: width .1s; }
+
+.screens .screen-lock { display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 10vh 20px; text-align: center; text-shadow: 0 2px 12px rgb(0 0 0 / .3); }
+.lock-paper, .lock-haze { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lock-haze { background: rgb(0 0 0 / .2); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+.lock-top, .lock-me { position: relative; display: grid; justify-items: center; }
+.lock-date { font-size: 20px; line-height: 30px; letter-spacing: -.45px; font-weight: 600; opacity: .9; }
+.lock-time { font-size: 96px; line-height: 1.5; font-weight: 700; letter-spacing: -.025em; }
+.lock-me { text-shadow: none; }
+.lock-me .face { width: 64px; height: 64px; margin-bottom: 8px; font-size: 24px; box-shadow: 0 0 0 2px rgb(255 255 255 / .3); }
+.lock-me strong { font-weight: 600; }
+.lock-hint { margin-top: 8px; font-size: 12px; line-height: 18px; letter-spacing: 0; opacity: .7; }
+.lock-hint:focus-visible { outline: 0; }
+
+.screens .screen-off { display: grid; place-content: center; }
+.start-button { display: grid; justify-items: center; gap: 12px; color: #737373; transition: color .15s cubic-bezier(.4, 0, .2, 1); }
+.start-button i { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 0 1px currentColor; }
+.start-button .sym { width: 24px; height: 24px; }
+.start-button span:last-child { font-size: 12px; line-height: 18px; letter-spacing: 0; opacity: 0; transition: opacity .15s cubic-bezier(.4, 0, .2, 1); }
+.start-button:hover { color: #e5e5e5; }
+.start-button:hover span:last-child { opacity: 1; }

@@ -1,3 +1,4 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
 /* Emails the contact form to me through Resend.
    RESEND_API_KEY  required. Without it the page falls back to the visitor's own email app.
    CONTACT_FROM    optional. A sender on a domain verified in Resend. */

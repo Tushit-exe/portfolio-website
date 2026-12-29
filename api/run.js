@@ -1,3 +1,4 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
 // Runs the visitor's rule through the Nody Quest workflow engine on the server.
 import '../src/vendor/engine.js';
 import { buildWorkflow, ORDERS, OPS } from '../src/workflow-data.js';

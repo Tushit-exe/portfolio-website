@@ -1,0 +1,83 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
+.app-finder .side-list { padding-bottom: 24px; }
+.app-finder .side-list h2 { padding: 12px 8px 4px; }
+.app-finder .side-list button.is-target { background: var(--blue); color: #fff; }
+.app-finder .side-list .is-target .sym { background: #fff; }
+.app-finder .side-list .f-dot { width: 12px; height: 12px; margin: 0 3px; }
+.app-finder .f-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; }
+
+.app-finder .main { position: relative; container-type: inline-size; }
+.app-finder .f-search { padding: 0; }
+.app-finder .f-search button { height: 36px; padding: 0 8px; border-radius: 18px; }
+.app-finder .f-search.is-open { width: 172px; gap: 6px; padding: 0 12px; }
+.app-finder .f-search.is-open button { padding: 0; background: none; }
+.app-finder .f-search.is-open .sym { width: 14px; height: 14px; background: var(--text); opacity: .6; }
+.app-finder .f-search input { flex: 1; min-width: 0; width: 0; color: var(--text); outline: 0; -webkit-appearance: none; appearance: none; }
+.app-finder .f-search.is-open:focus-within { box-shadow: 0 0 0 3px rgb(10 132 255 / .5), var(--pill-edge); }
+
+.app-finder .f-strip { flex: none; height: 36px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; letter-spacing: 0; color: rgb(var(--ink) / .6); background: rgb(var(--ink) / .04); border: solid rgb(var(--ink) / .05); border-width: 1px 0; }
+.app-finder .f-strip .button { height: 24px; padding: 0 12px; font-weight: 400; color: var(--text); }
+.app-finder .f-middle { flex: 1; min-height: 0; display: flex; }
+.app-finder .f-area { position: relative; flex: 1; min-width: 0; padding: 0 16px 16px; }
+.app-finder .f-area .lasso { z-index: 2; background: rgb(120 120 128 / .2); border-color: rgb(120 120 128 / .6); }
+.app-finder .f-list { outline: 0; }
+.app-finder .f-note { position: absolute; inset: 0; display: grid; place-content: center; padding: 20px; text-align: center; color: rgb(var(--ink) / .5); pointer-events: none; overflow-wrap: anywhere; }
+
+.app-finder .is-icons { padding-top: 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--art) + 46px), 1fr)); row-gap: 12px; justify-items: center; }
+.app-finder .is-icons .f-item { max-width: 100%; display: grid; justify-items: center; align-content: start; gap: 4px; outline: 0; }
+.app-finder .is-icons .f-art { width: calc(var(--art) + 8px); height: calc(var(--art) + 8px); padding: 4px; border-radius: 7px; }
+.app-finder .is-icons .f-name { max-width: 100%; padding: 0 6px; border-radius: 4px; line-height: 17px; text-align: center; overflow-wrap: anywhere; }
+.app-finder .is-icons .is-chosen .f-art { background: var(--pressed); }
+.app-finder .is-icons .is-chosen .f-name { background: var(--pressed); }
+.app-finder.is-front .is-icons .is-chosen .f-name { background: #0a5bc2; color: #fff; }
+.app-finder .is-icons .f-item:focus-visible:not(.is-chosen) .f-art { box-shadow: 0 0 0 2px var(--blue); }
+
+.app-finder .f-heads { position: sticky; top: 0; z-index: 1; background: var(--win); border-bottom: 1px solid var(--line); }
+.app-finder .f-heads { display: grid; grid-template-columns: minmax(0, 1fr) 144px; }
+.app-finder .f-heads button { padding: 4px 8px; display: flex; align-items: center; gap: 5px; font-size: 11px; line-height: 16.5px; letter-spacing: .0649px; font-weight: 500; color: rgb(var(--ink) / .5); text-align: left; }
+.app-finder .f-heads button:focus-visible { outline-offset: -2px; }
+.app-finder .f-heads .sym { width: 9px; height: 9px; display: none; }
+.app-finder .f-heads .is-on .sym { display: block; }
+.app-finder .f-heads .is-down .sym { transform: rotate(180deg); }
+.app-finder .is-list .f-item { display: grid; grid-template-columns: 20px minmax(0, 1fr) 128px; column-gap: 8px; padding: 0 8px; height: 28px; align-items: center; border-radius: 6px; }
+.app-finder .is-list .f-item:nth-child(even) { background: rgb(var(--ink) / .03); }
+.dark .app-finder .is-list .f-item:nth-child(even) { background: rgb(255 255 255 / .04); }
+.app-finder .is-list .f-item:focus-visible { outline-offset: -2px; }
+.app-finder .is-list .f-art { height: 20px; }
+.app-finder .is-list .f-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.app-finder .is-list .f-kind { color: rgb(var(--ink) / .5); }
+.app-finder .is-list .name-field { text-align: left; font-size: 13px; letter-spacing: -.0767px; }
+.app-finder .is-list .f-item.is-chosen { background: var(--pressed); }
+.app-finder.is-front .is-list .f-item.is-chosen, .app-finder.is-front .is-list .is-chosen .f-kind { background: #0a5bc2; color: #fff; }
+
+.app-finder .f-details { width: 240px; flex: none; padding: 16px; display: flex; flex-direction: column; align-items: center; text-align: center; border-left: 1px solid var(--line); font-size: 12px; line-height: 18px; letter-spacing: 0; }
+.app-finder .f-details > * { flex: none; }
+.app-finder .f-big { width: 112px; height: 112px; }
+.app-finder .f-details h3 { margin-top: 8px; max-width: 100%; font-size: 14px; line-height: 21px; letter-spacing: -.1498px; font-weight: 600; overflow-wrap: anywhere; }
+.app-finder .f-soft { color: rgb(var(--ink) / .5); }
+.app-finder .f-about { margin-top: 12px; line-height: 19.5px; color: rgb(var(--ink) / .7); }
+.app-finder .f-tags { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.app-finder .f-tags button { padding: 2px 8px; display: flex; align-items: center; gap: 4px; border-radius: 11px; font-size: 11px; line-height: 16.5px; letter-spacing: .0649px; background: var(--chosen); }
+.app-finder .f-details .button { margin-top: 16px; }
+
+.app-finder .f-foot { flex: none; height: 28px; padding: 0 16px; display: flex; align-items: center; font-size: 12px; letter-spacing: 0; color: rgb(var(--ink) / .5); border-top: 1px solid rgb(0 0 0 / .05); }
+.dark .app-finder .f-foot { color: rgb(255 255 255 / .55); border-color: rgb(0 0 0 / .4); }
+.app-finder .f-count { flex: 1; text-align: center; }
+.app-finder .f-foot input { width: 80px; height: 4px; accent-color: var(--blue); cursor: default; }
+
+@media (max-width: 767px) {
+  .app-finder .side, .app-finder .f-views, .app-finder .f-details, .app-finder .f-foot input { display: none; }
+  .app-finder .main .toolbar { padding-left: 92px; }
+}
+
+/* The question before the Trash is emptied */
+.ask-veil { position: absolute; inset: 0; z-index: 3; display: flex; justify-content: center; background: rgb(0 0 0 / .1); }
+.ask { width: 260px; height: fit-content; margin-top: 56px; padding: 16px; display: flex; flex-direction: column; align-items: center; text-align: center; border-radius: 22px; outline: 0; background: rgb(244 242 245 / .9); -webkit-backdrop-filter: blur(64px); backdrop-filter: blur(64px); box-shadow: 0 0 0 .5px rgb(0 0 0 / .4), 0 20px 50px rgb(0 0 0 / .45), inset 0 0 0 .5px rgb(255 255 255 / .2); }
+.dark .ask { background: rgb(47 41 46 / .9); }
+.ask-art { width: 64px; height: 64px; }
+.ask strong { margin-top: 12px; font-weight: 700; }
+.ask p { margin: 6px 0 8px; font-size: 11px; line-height: 16.5px; letter-spacing: .0649px; color: rgb(var(--ink) / .7); }
+.ask button { width: 100%; height: 28px; margin-top: 8px; border-radius: 14px; background: rgb(var(--ink) / .05); }
+.dark .ask button { background: rgb(255 255 255 / .1); }
+.ask button.is-red { color: #fff; background: #ff453a; }
+.ask button:active { filter: brightness(.9); }

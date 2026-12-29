@@ -1,0 +1,8 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
+.app-mail .mail-row { flex: none; height: 36px; margin: 0 16px; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+.app-mail .mail-row > :first-child { width: 64px; flex: none; color: rgb(var(--ink) / .45); }
+.app-mail .mail-row input { flex: 1; min-width: 0; }
+.app-mail .mail-to { padding: 2px 8px; border-radius: 12px; color: var(--blue); background: rgb(10 132 255 / .15); }
+.app-mail textarea { flex: 1; min-height: 0; padding: 16px; resize: none; font-size: 14px; line-height: 22.75px; letter-spacing: -.1498px; }
+.app-mail textarea::placeholder { color: rgb(var(--ink) / .3); }
+.app-mail .mail-foot { flex: none; padding: 8px 16px; border-top: 1px solid rgb(var(--ink) / .05); font-size: 11px; line-height: 16.5px; letter-spacing: .0649px; color: rgb(var(--ink) / .4); }

@@ -1,0 +1,18 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
+.peek { position: absolute; z-index: 6500; inset: 0; margin: auto; width: min(440px, 100vw - 24px); height: fit-content; max-height: calc(100% - 64px); display: flex; flex-direction: column; border-radius: 22px; outline: 0; background: rgb(244 242 245 / .9); -webkit-backdrop-filter: blur(64px) saturate(1.5); backdrop-filter: blur(64px) saturate(1.5); box-shadow: 0 0 0 .5px rgb(0 0 0 / .4), 0 30px 80px rgb(0 0 0 / .5), inset 0 0 0 .5px rgb(255 255 255 / .25); }
+.dark .peek { background: rgb(42 36 41 / .85); }
+.peek-top { flex: none; position: relative; height: 44px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; touch-action: none; }
+.peek-top strong { min-width: 0; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.peek-shut { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; }
+.peek-shut:active { background: var(--chosen); }
+.peek-shut .sym { width: 12px; height: 12px; }
+.peek-open { flex: none; height: 28px; padding: 0 12px; border-radius: 14px; font-size: 12px; letter-spacing: 0; font-weight: 500; background: var(--chosen); }
+.peek-top strong:last-child { margin-right: 28px; }
+.peek-body { min-height: 0; padding: 8px 32px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.peek-body > * { flex: none; }
+.peek-art { width: 160px; height: 160px; }
+.peek h2 { margin-top: 8px; max-width: 100%; font-size: 20px; line-height: 30px; letter-spacing: -.45px; font-weight: 600; overflow-wrap: anywhere; }
+.peek-kind { font-size: 12px; line-height: 18px; letter-spacing: 0; color: rgb(var(--ink) / .5); }
+.peek-about { margin-top: 16px; line-height: 21.125px; color: rgb(var(--ink) / .75); }
+.peek-tags { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.peek-tags span { padding: 2px 8px; border-radius: 11px; font-size: 11px; line-height: 16.5px; letter-spacing: .0649px; background: var(--chosen); }

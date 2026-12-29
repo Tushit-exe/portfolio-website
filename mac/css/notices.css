@@ -1,0 +1,16 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
+/* Notices at the top right */
+
+.notices { position: absolute; z-index: 7500; top: 40px; right: 12px; width: 340px; display: grid; gap: 10px; pointer-events: none; }
+.notice { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 22px; line-height: 17px; color: rgb(var(--ink)); pointer-events: auto; touch-action: pan-y; background: var(--panel); -webkit-backdrop-filter: blur(40px) saturate(1.5); backdrop-filter: blur(40px) saturate(1.5); box-shadow: 0 10px 30px rgb(0 0 0 / .3), inset 0 0 0 .5px rgb(255 255 255 / .25); }
+.notice-icon { width: 36px; height: 36px; flex: none; }
+.notice-words { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.notice-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.notice strong { font-weight: 600; }
+.notice small { font-size: 12px; letter-spacing: 0; color: rgb(var(--ink) / .45); }
+.notice p { color: rgb(var(--ink) / .8); }
+.notice-x { position: absolute; top: -6px; left: -6px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--menu); box-shadow: 0 0 0 .5px rgb(0 0 0 / .3), 0 2px 6px rgb(0 0 0 / .3); opacity: 0; transition: opacity .15s cubic-bezier(.4, 0, .2, 1); }
+.notice-x::before { content: ''; position: absolute; inset: -8px; }
+.notice:hover .notice-x, .notice-x:focus-visible { opacity: 1; }
+.notice-x .sym { width: 9px; height: 9px; }
+@media (max-width: 767px) { .notices { left: 12px; width: auto; } }

@@ -1,0 +1,23 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
+/* Control Center */
+
+.control { position: absolute; z-index: 7600; top: 32px; width: 320px; padding: 12px; display: grid; grid-template-columns: 143px 143px; gap: 10px; border-radius: 24px; outline: 0; transform-origin: top right; color: rgb(var(--ink)); background: var(--panel); -webkit-backdrop-filter: blur(40px) saturate(1.5); backdrop-filter: blur(40px) saturate(1.5); box-shadow: 0 12px 40px rgb(0 0 0 / .35), inset 0 0 0 .5px rgb(255 255 255 / .25); }
+.control-card { display: grid; align-content: start; gap: 12px; padding: 10px; border-radius: 18px; background: rgb(255 255 255 / .5); }
+.dark .control-card { background: rgb(255 255 255 / .08); }
+.control-card.is-whole { grid-column: 1 / -1; padding: 8px 12px; gap: 6px; }
+.control-pair { display: grid; gap: 10px; }
+.control strong { font-size: 12px; line-height: 18px; letter-spacing: 0; font-weight: 600; }
+.control .tile { height: 28.75px; display: flex; align-items: center; gap: 8px; text-align: left; }
+.control .tile > span { display: grid; }
+.control .tile strong { line-height: 15px; }
+.control .tile small { font-size: 11px; line-height: 13.75px; letter-spacing: .0649px; opacity: .6; }
+.tile-round { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgb(var(--ink) / .1); }
+.dark .tile-round { background: rgb(255 255 255 / .15); }
+.is-on > .tile-round { background: var(--blue); color: #fff; }
+
+.control-bright { position: relative; }
+.control-bright .sym { position: absolute; left: 6px; top: 5px; width: 14px; height: 14px; background: #737373; pointer-events: none; }
+.control-bright .bright { display: block; width: 100%; height: 24px; border-radius: 12px; -webkit-appearance: none; appearance: none; touch-action: none; background: linear-gradient(var(--on), var(--on)) no-repeat 0 / calc(100% * var(--at)) 100% rgb(var(--ink) / .1); --on: #fff; }
+.dark .control-bright .bright { --on: #e5e5e5; }
+.control-bright .bright::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; }
+.control-bright .bright::-moz-range-thumb { width: 24px; height: 24px; border: 0; background: none; }

@@ -1,3 +1,4 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
 /* Corners of the laptop's screen in each picture of the turn, from the first one it's in: top left, top right,
    bottom right, bottom left, in the 1600 by 900 frame. Tracked from the original clips. Where I'm in front of a
    corner it's worked out from the pictures around it. */

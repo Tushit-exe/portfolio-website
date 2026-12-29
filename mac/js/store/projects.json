@@ -1,0 +1,618 @@
+{
+  "discover": [
+    {
+      "look": "big",
+      "projects": ["only-gains"]
+    },
+    {
+      "look": "rows",
+      "title": "Live now",
+      "projects": ["only-gains", "nody-quest"]
+    },
+    {
+      "look": "cards",
+      "title": "Made for clients",
+      "projects": ["swastik-app", "swastik-website", "fitwithsantosh"]
+    },
+    {
+      "look": "rows",
+      "title": "Also by me",
+      "projects": ["talisman-coffee", "lead-finder"]
+    },
+    {
+      "look": "rows",
+      "title": "Coming Soon",
+      "projects": ["rose-eros"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "only-gains",
+      "name": "Only Gains",
+      "line": "Lifting, food, cardio and pushups in one free app",
+      "eyebrow": "My own app",
+      "headline": "Three habits, one app",
+      "sections": ["apps"],
+      "shape": "phone",
+      "tint": "#17181d",
+      "symbol": "dumbbell-fill",
+      "action": {
+        "does": "open",
+        "label": "Open",
+        "app": "only-gains"
+      },
+      "facts": [
+        {
+          "name": "Status",
+          "value": "Live",
+          "note": "On the web"
+        },
+        {
+          "name": "Offline",
+          "value": "Works",
+          "note": "With no signal"
+        },
+        {
+          "name": "Tests",
+          "value": "266",
+          "note": "All pass"
+        },
+        {
+          "name": "Account",
+          "value": "Not needed"
+        },
+        {
+          "name": "Built with",
+          "value": "JavaScript",
+          "note": "And Supabase"
+        }
+      ],
+      "media": [
+        {
+          "file": "video.mp4",
+          "shows": "The story behind it, and the whole app"
+        },
+        {
+          "file": "1.webp",
+          "shows": "Every set, and every record"
+        },
+        {
+          "file": "2.webp",
+          "shows": "Food, with the calories in it"
+        },
+        {
+          "file": "3.webp",
+          "shows": "Cardio counts too"
+        },
+        {
+          "file": "4.webp",
+          "shows": "What is ready to train"
+        },
+        {
+          "file": "5.webp",
+          "shows": "A review of every week"
+        }
+      ],
+      "about": [
+        "A gym app for lifting, food and cardio. It works with no signal, needs no account, and counts your pushups through the phone camera.",
+        "I weighed 93 kg and wanted to change that. I logged my workouts in Lyfta and my food in FatSecret, and both had paid plans. For every meal I weighed the food, asked ChatGPT for the calories, then typed the answer into FatSecret. My friends and I shared our progress photos on WhatsApp and Instagram.",
+        "So I put all of it into one free app: workouts, food with the calories already in it, and a place to share progress with friends."
+      ],
+      "demos": [
+        {
+          "id": "pushup",
+          "title": "Try the counter",
+          "text": "This is the app's own counter, running on the body tracking from a real training video. Press play, or drag the body to turn it."
+        }
+      ],
+      "hard": "Counting a real pushup with a phone camera. My first version measured angles on the flat picture, so good reps got thrown away. Now it follows the body in 3D and checks that your hands are under your shoulders.",
+      "info": [
+        ["Kind", "Gym app"],
+        ["Works on", "Any phone, in the browser"],
+        ["Built with", "JavaScript, Supabase"]
+      ]
+    },
+    {
+      "id": "nody-quest",
+      "name": "Nody Quest",
+      "line": "A browser game that teaches workflow automation from zero",
+      "eyebrow": "My own game",
+      "headline": "Learn automation by playing",
+      "sections": ["arcade", "automations"],
+      "shape": "computer",
+      "tint": "#e2604c",
+      "symbol": "gamecontroller-fill",
+      "action": {
+        "does": "open",
+        "label": "Play",
+        "app": "nody-quest"
+      },
+      "facts": [
+        {
+          "name": "Status",
+          "value": "Live",
+          "note": "On the web"
+        },
+        {
+          "name": "Tests",
+          "value": "109",
+          "note": "All pass"
+        },
+        {
+          "name": "Best on",
+          "value": "Laptop",
+          "note": "In the browser"
+        },
+        {
+          "name": "Built with",
+          "value": "JavaScript"
+        }
+      ],
+      "media": [
+        {
+          "file": "video.mp4",
+          "shows": "Building a workflow and running it"
+        },
+        {
+          "file": "1.webp",
+          "shows": "A workflow running"
+        },
+        {
+          "file": "2.webp",
+          "shows": "A lesson with Nody"
+        },
+        {
+          "file": "3.webp",
+          "shows": "The last boss"
+        }
+      ],
+      "about": [
+        "A browser game that teaches workflow automation from zero, with lessons, puzzles and an AI helper. Best on a laptop.",
+        "You learn by building. Nody, the little red cube, walks you through each step, and the game checks what you really made. Then come puzzles, three bosses and a certificate."
+      ],
+      "demos": [
+        {
+          "id": "rule",
+          "title": "Try the engine",
+          "text": "Five orders come in. Your rule decides which ones the team hears about. The game's own engine runs it on my server."
+        }
+      ],
+      "hard": "Every workflow in the game really runs, so it needed an engine of its own: branches, merges, expressions and a check for loops that never end. The AI helper sits behind a server function that hides the key and limits how often it's used.",
+      "info": [
+        ["Kind", "Browser game"],
+        ["Built with", "JavaScript"]
+      ],
+      "code": "https://github.com/Tushit-exe/nody-quest"
+    },
+    {
+      "id": "swastik-website",
+      "name": "Swastik Website",
+      "line": "A website that builds a kitchen as you scroll",
+      "eyebrow": "For a friend's business",
+      "headline": "An empty room, finished as you scroll",
+      "sections": ["websites"],
+      "shape": "computer",
+      "tint": "#8a5a34",
+      "symbol": "square-3-layers-3d",
+      "action": {
+        "does": "ask",
+        "label": "Ask me about it"
+      },
+      "facts": [
+        {
+          "name": "Status",
+          "value": "In progress"
+        },
+        {
+          "name": "Built with",
+          "value": "React",
+          "note": "TypeScript"
+        },
+        {
+          "name": "Also",
+          "value": "Local SEO",
+          "note": "Its place on Google"
+        }
+      ],
+      "media": [
+        {
+          "file": "video.mp4",
+          "shows": "The whole website, from the empty room to the finished ones"
+        },
+        {
+          "file": "1.webp",
+          "shows": "An empty room gets finished while you scroll"
+        },
+        {
+          "file": "2.webp",
+          "shows": "The products, picked by what you are making"
+        },
+        {
+          "file": "3.webp",
+          "shows": "The boards compared side by side"
+        },
+        {
+          "file": "4.webp",
+          "shows": "His own brand comes first"
+        },
+        {
+          "file": "5.webp",
+          "shows": "Where each sheet ends up"
+        }
+      ],
+      "about": [
+        "Swastik sells plywood, laminates and veneers. On the website, an empty room turns into a finished kitchen as you scroll, so people see what the boards are for.",
+        "People can browse by room or by material, compare the boards and ask for a quote.",
+        "I also work on its place in Google."
+      ],
+      "demos": [
+        {
+          "id": "room",
+          "title": "Build the kitchen",
+          "text": "This is how the website opens. Press Build it, or drag across the room."
+        }
+      ],
+      "info": [
+        ["Kind", "Website"],
+        ["Built with", "React, TypeScript"]
+      ]
+    },
+    {
+      "id": "swastik-app",
+      "name": "Swastik App",
+      "line": "Stock, orders, bills, payments and staff in one place",
+      "eyebrow": "For a friend's business",
+      "headline": "A whole plywood business in one app",
+      "sections": ["apps"],
+      "shape": "phone",
+      "tint": "#5b37a8",
+      "symbol": "square-3-layers-3d",
+      "action": {
+        "does": "ask",
+        "label": "Ask me about it"
+      },
+      "facts": [
+        {
+          "name": "Status",
+          "value": "In progress"
+        },
+        {
+          "name": "Before",
+          "value": "3 places",
+          "note": "Tally, WhatsApp, paper"
+        },
+        {
+          "name": "Now",
+          "value": "1 app",
+          "note": "On his phone"
+        },
+        {
+          "name": "Orders in",
+          "value": "English",
+          "note": "Hindi, Hinglish"
+        },
+        {
+          "name": "Staff",
+          "value": "Own PIN",
+          "note": "He picks their access"
+        },
+        {
+          "name": "Pictures",
+          "value": "Demo data",
+          "note": "Nothing real"
+        }
+      ],
+      "media": [
+        {
+          "file": "video.mp4",
+          "shows": "Why I built it, and what it does"
+        },
+        {
+          "file": "1.webp",
+          "shows": "The whole business, first thing in the morning"
+        },
+        {
+          "file": "2.webp",
+          "shows": "Ask for a board in your own words"
+        },
+        {
+          "file": "3.webp",
+          "shows": "An order that fills itself in"
+        },
+        {
+          "file": "4.webp",
+          "shows": "A bill that goes out on WhatsApp"
+        },
+        {
+          "file": "5.webp",
+          "shows": "Who still has not paid"
+        },
+        {
+          "file": "6.webp",
+          "shows": "Profit, and money coming in"
+        },
+        {
+          "file": "7.webp",
+          "shows": "Collection rounds for the staff"
+        },
+        {
+          "file": "8.webp",
+          "shows": "What each person is allowed to do"
+        },
+        {
+          "file": "9.webp",
+          "shows": "A reorder list, ready to send"
+        },
+        {
+          "file": "10.webp",
+          "shows": "The best customers, and the late ones"
+        }
+      ],
+      "about": [
+        "My best friend runs a big plywood business. To know where it stood, he had to put together Tally, WhatsApp chats and what was written down by hand. Away from the shop he had to ask his staff or get to the computer, and even then he only had a rough idea.",
+        "We usually go to the gym in the afternoon. Some days we missed it, because he was still working through all of that.",
+        "So I built him one app for the whole business, for free. His staff record what comes in, what goes out and who paid. The app works out the stock, the bills, the dues and the profit, and he sees all of it on his phone, wherever he is.",
+        "When he tried it, he said, \"Where did you learn this stuff? You could actually make money doing this.\""
+      ],
+      "demos": [
+        {
+          "id": "spoken",
+          "title": "An order, the way it's said",
+          "text": "What somebody in the shop says, and what the app writes down."
+        }
+      ],
+      "hard": "Understanding an order the way people say it, in English, Hindi or a mix. The app has to work out which number is the thickness, which is the size and which is how many sheets. Then it checks that against what's in stock.",
+      "info": [
+        ["Kind", "Business app"],
+        ["Works on", "Android"],
+        ["Built with", "React Native, Supabase, Gemini, n8n"]
+      ],
+      "features": [
+        {
+          "title": "The day at a glance",
+          "text": "He opens it and sees what was sold, collected and spent yesterday, what's overdue, and which boards are running low."
+        },
+        {
+          "title": "Stock",
+          "text": "Every board by brand, type, size and thickness. Staff add what comes in, and a sale takes it out. He can also just ask, \"12 mm ISI kitni hai?\""
+        },
+        {
+          "title": "Orders",
+          "text": "Say or type an order the way it's spoken. The app finds the customer and the boards, checks the stock, and shows the last rate and what that customer already owes."
+        },
+        {
+          "title": "Bills on WhatsApp",
+          "text": "One tap makes the bill, with GST and freight, and takes the sheets out of stock. It then goes to the customer on WhatsApp. Only the owner sees the profit on it."
+        },
+        {
+          "title": "Who owes him",
+          "text": "Every customer has a ledger with bills, payments, credit days and a credit limit. The late ones come first, with a call and a WhatsApp reminder one tap away."
+        },
+        {
+          "title": "Collection rounds",
+          "text": "He picks the cities, and the app lists who to visit. Staff mark each visit as collected, promised or not met. With no signal, it saves and sends later."
+        },
+        {
+          "title": "Staff on the road",
+          "text": "During a round he can see where his staff are, and only after they've agreed to share it."
+        },
+        {
+          "title": "Factories and buying",
+          "text": "What he bought, at what price, and what he still has to pay. A reorder list comes from the last 30 days of sales, ready to send on WhatsApp."
+        },
+        {
+          "title": "Profit and expenses",
+          "text": "Profit, margin, money in and money out, by day, week or month. Fuel, tea, loading and the rest are in there too."
+        },
+        {
+          "title": "Insights",
+          "text": "His best customers, who pays on time and who pays late, and which boards sell and which just sit there."
+        },
+        {
+          "title": "Staff access",
+          "text": "Everyone has their own PIN, and he chooses what each person can see and do. Staff can't quietly delete an entry. After 10 minutes they have to ask him."
+        },
+        {
+          "title": "For the accountant",
+          "text": "Sales can be saved as a file for the accountant, and an email with the day's numbers can go out every evening."
+        }
+      ]
+    },
+    {
+      "id": "fitwithsantosh",
+      "name": "FitWithSantosh",
+      "line": "A website for a gym trainer who coaches online and in person",
+      "eyebrow": "For a trainer",
+      "headline": "Reach your trainer in one tap",
+      "sections": ["websites"],
+      "shape": "phone",
+      "tint": "#1f5a44",
+      "symbol": "dumbbell-fill",
+      "action": {
+        "does": "nothing",
+        "label": "Prototype"
+      },
+      "facts": [
+        {
+          "name": "Status",
+          "value": "Prototype"
+        },
+        {
+          "name": "Booking",
+          "value": "WhatsApp",
+          "note": "One tap"
+        },
+        {
+          "name": "Video",
+          "value": "Under 1 MB",
+          "note": "On phones"
+        },
+        {
+          "name": "Built with",
+          "value": "JavaScript",
+          "note": "HTML, CSS"
+        }
+      ],
+      "media": [
+        {
+          "file": "video.mp4",
+          "shows": "From the first screen to WhatsApp"
+        },
+        {
+          "file": "1.webp",
+          "shows": "The first screen"
+        },
+        {
+          "file": "2.webp",
+          "shows": "The calorie calculator"
+        },
+        {
+          "file": "3.webp",
+          "shows": "How it works"
+        },
+        {
+          "file": "4.webp",
+          "shows": "What you get"
+        }
+      ],
+      "about": [
+        "One page that shows how Santosh works, with a calorie calculator and a button that opens a chat on WhatsApp.",
+        "It answers what people ask before they join: how it works, what they get and what to do next. A calculator works out their daily calories and protein, and one tap opens a chat with Santosh on WhatsApp.",
+        "It's a working prototype. Some words and numbers in it are samples until Santosh sends the real ones."
+      ],
+      "hard": "A full-screen video that still loads quickly on a phone. Phones get their own upright clip of under 1 MB, and computers get a wide one.",
+      "info": [
+        ["Kind", "Website"],
+        ["Built with", "HTML, CSS, JavaScript"]
+      ]
+    },
+    {
+      "id": "talisman-coffee",
+      "name": "Talisman Coffee",
+      "line": "A dashboard for a café manager. Concept, sample data",
+      "eyebrow": "Concept",
+      "headline": "A café's whole day on one screen",
+      "sections": ["apps"],
+      "shape": "computer",
+      "tint": "#a9792b",
+      "symbol": "cup-and-saucer-fill",
+      "action": {
+        "does": "browse",
+        "label": "Open"
+      },
+      "facts": [
+        {
+          "name": "Status",
+          "value": "Concept"
+        },
+        {
+          "name": "Data",
+          "value": "Samples",
+          "note": "No real café"
+        },
+        {
+          "name": "Built with",
+          "value": "JavaScript",
+          "note": "HTML, CSS"
+        }
+      ],
+      "media": [
+        {
+          "file": "video.mp4",
+          "shows": "A shift at the café"
+        },
+        {
+          "file": "1.webp",
+          "shows": "The floor plan"
+        },
+        {
+          "file": "2.webp",
+          "shows": "The orders, from new to done"
+        },
+        {
+          "file": "3.webp",
+          "shows": "Messages that need a person"
+        }
+      ],
+      "about": [
+        "A concept dashboard for a café manager: tables, orders, guests, and an AI assistant designed to take WhatsApp bookings.",
+        "Everything a café manager checks during a shift, on one screen: who's seated, what's being made, who comes next, and which messages need a person.",
+        "It's a concept with sample data, so there's no real café behind it. Everything in it can be clicked."
+      ],
+      "info": [
+        ["Kind", "Dashboard"],
+        ["Built with", "HTML, CSS, JavaScript"]
+      ],
+      "code": "https://github.com/Tushit-exe/the-talisman-coffee"
+    },
+    {
+      "id": "lead-finder",
+      "name": "Lead Finder",
+      "line": "Finds local businesses to contact, every day",
+      "eyebrow": "Private tool",
+      "headline": "Finds businesses to write to",
+      "sections": ["automations"],
+      "shape": "computer",
+      "tint": "#4a5a70",
+      "symbol": "envelope-badge-fill",
+      "action": {
+        "does": "ask",
+        "label": "Ask me about it"
+      },
+      "facts": [
+        {
+          "name": "Status",
+          "value": "Private",
+          "note": "My own tool"
+        },
+        {
+          "name": "Runs",
+          "value": "Every day"
+        },
+        {
+          "name": "Built with",
+          "value": "n8n",
+          "note": "And Supabase"
+        }
+      ],
+      "media": [
+        {
+          "file": "video.mp4",
+          "shows": "One run, start to finish"
+        },
+        {
+          "file": "1.webp",
+          "shows": "One run, start to finish"
+        },
+        {
+          "file": "2.webp",
+          "shows": "Only the good ones are saved"
+        }
+      ],
+      "about": [
+        "An n8n workflow that finds local businesses, looks up a contact email, skips duplicates and saves the good leads every day.",
+        "Looking up businesses and copying their emails by hand took too long, so I gave the job to a workflow.",
+        "It finds businesses nearby, opens their websites, looks for a contact email, skips the ones it already has and saves the rest."
+      ],
+      "info": [
+        ["Kind", "Automation"],
+        ["Built with", "n8n, Supabase"]
+      ]
+    },
+    {
+      "id": "rose-eros",
+      "name": "Rose & Eros",
+      "line": "An online perfume store",
+      "eyebrow": "Coming Soon",
+      "headline": "An online perfume store",
+      "sections": ["coming-soon"],
+      "shape": "computer",
+      "tint": "#7d2f48",
+      "symbol": "camera-macro",
+      "action": {
+        "does": "nothing",
+        "label": "Coming Soon"
+      }
+    }
+  ]
+}

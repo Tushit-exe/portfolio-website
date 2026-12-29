@@ -1,3 +1,4 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
 /* The opening. Scrolling plays a short film as still pictures on a canvas: the camera goes from
    my face, round behind my head, to the laptop, then into its screen. While I'm in front of the laptop, a picture of
    the desktop is painted into the film itself, on the same canvas, so nothing can come between me and it. Once I'm
@@ -22,7 +23,7 @@ const LOAD = 0.08; // when the desktop starts loading, so it's ready before the 
 const SCREEN = 1.54; // width to height of the laptop's screen
 
 // The Mac we wrote ourselves is in os/. Until Tushit picks it, it only shows with ?new in the address.
-const MAC = new URLSearchParams(window.location.search).has('new') ? '/os/index.html' : '/mac/index.html';
+const MAC = '/mac/index.html'; // our own, in mac/
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const part = (p, [a, b]) => clamp((p - a) / (b - a));
@@ -281,7 +282,7 @@ export function initHero(reducedMotion) {
 
   /* ---------- Menu links: go to the desktop and open a window there ---------- */
 
-  let ready = false; // the desktop says when it can take a request (os/js/main.js)
+  let ready = false; // the desktop says when it can take a request (mac/js/main.js)
   let wanted = null;
   let entering = false; // move the keyboard focus along once we're there
   function ask() {

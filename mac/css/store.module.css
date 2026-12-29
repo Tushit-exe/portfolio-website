@@ -1,0 +1,874 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
+/* Laid out like Apple's App Store. It follows the window's width, not the screen's */
+.store {
+  --blue: #007aff;
+  --soft: rgb(0 0 0 / 0.56);
+  --line: rgb(0 0 0 / 0.11);
+  --fill: rgb(0 0 0 / 0.06);
+  --edge: rgb(0 0 0 / 0.08);
+}
+.store :global(.main) {
+  background: #fff;
+}
+:global(.dark) .store :global(.main) {
+  background: #1e1a1d;
+}
+:global(.dark) .store {
+  --blue: #0a84ff;
+  --soft: rgb(255 255 255 / 0.58);
+  --line: rgb(255 255 255 / 0.12);
+  --fill: rgb(255 255 255 / 0.11);
+  --edge: rgb(255 255 255 / 0.13);
+}
+.store :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  container-type: inline-size;
+}
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 36px 44px;
+}
+.title {
+  margin-bottom: 16px;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+}
+.nothing {
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.sideTop {
+  padding: 0 10px 12px;
+}
+.search {
+  height: 30px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 15px;
+  background: var(--fill);
+}
+.search:focus-within {
+  outline: 3px solid var(--blue);
+}
+.search :global(.sym) {
+  width: 14px;
+  height: 14px;
+  opacity: 0.6;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  outline: 0 !important;
+  font-size: 13px;
+}
+.search input::placeholder {
+  color: var(--soft);
+}
+.search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+/* On a phone the sidebar becomes a row at the top */
+.tabs {
+  display: none;
+}
+
+/* ---------- Buttons ---------- */
+.pill {
+  flex: none;
+  height: 28px;
+  padding: 0 15px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--blue);
+  background: var(--fill);
+}
+.pill:enabled:active {
+  opacity: 0.6;
+}
+.pill:disabled {
+  color: var(--soft);
+  font-weight: 600;
+}
+.main:enabled {
+  padding: 0 20px;
+  color: #fff;
+  background: #0071eb;
+}
+.link {
+  color: var(--blue);
+  font-weight: 500;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Icons and colours ---------- */
+.tint {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--tint), #fff 15%),
+    var(--tint) 45%,
+    color-mix(in srgb, var(--tint), #000 32%)
+  );
+}
+.icon {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 56px;
+  aspect-ratio: 1;
+}
+/* As much room around it as Apple leaves around an icon */
+.tile {
+  position: absolute;
+  inset: 9.8%;
+  display: grid;
+  place-items: center;
+  border-radius: 23%;
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.28),
+    0 1px 3px rgb(0 0 0 / 0.28);
+}
+.sign {
+  width: 58%;
+  height: 58%;
+}
+
+/* ---------- Shelves ---------- */
+.shelf {
+  margin-bottom: 30px;
+}
+.shelf > h2,
+.project h2 {
+  margin-bottom: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 0 28px;
+  overflow: hidden; /* the last line would double the next shelf's */
+}
+.row {
+  position: relative;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -1px;
+  border-bottom: 1px solid var(--line);
+}
+.rowIcon {
+  width: 64px;
+  margin-left: -6px;
+}
+.rowWords {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 6px 10px 0;
+}
+.rowWords button {
+  display: block;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  text-align: left;
+}
+.rowWords span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.row .pill {
+  position: relative;
+}
+/* The name is the button, and the whole card or row takes its click */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+.cover:focus-visible {
+  outline: 0 !important;
+}
+.cover:focus-visible::after {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+/* ---------- Cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+.card {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  color: #fff;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card:hover {
+  transform: scale(1.012);
+}
+.card .cover {
+  text-align: left;
+}
+.card .cover::after {
+  border-radius: 16px;
+}
+.cardPicture {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.cardPicture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cardPicture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(transparent 40%, rgb(0 0 0 / 0.72) 88%);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.placeIcon {
+  width: min(38%, 190px);
+}
+.cardPicture .placeIcon {
+  width: 24%;
+  margin-top: -9%;
+}
+.placeWords {
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgb(255 255 255 / 0.72);
+  text-align: center;
+  text-wrap: balance;
+}
+.cardPicture .placeWords {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+}
+.cardWords {
+  position: absolute;
+  inset: auto 20px 16px;
+}
+.cardWords span {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.8);
+}
+.cardWords h2 {
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.cardWords p {
+  margin-top: 2px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.8);
+}
+.big h2 {
+  font-size: 26px;
+}
+
+/* ---------- A project's page ---------- */
+.slides {
+  animation: slide 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes slide {
+  from {
+    transform: translateX(36px);
+    opacity: 0;
+  }
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.headIcon {
+  width: 152px;
+  margin: -8px 0 -8px -14px;
+}
+.head h1 {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+}
+.head p {
+  margin: 3px 0 13px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+.facts {
+  margin: 20px 0;
+  padding: 14px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 14px 0;
+  border-block: 1px solid var(--line);
+  text-align: center;
+}
+.facts > div + div {
+  border-left: 1px solid var(--line);
+}
+.facts dt,
+.facts span {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--soft);
+}
+.facts strong,
+.facts span {
+  display: block;
+}
+.facts strong {
+  margin: 2px 0 1px;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.media {
+  margin: 0 -36px;
+  padding: 2px 36px 14px;
+  display: flex;
+  gap: 14px;
+  overflow: auto hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 36px;
+  scrollbar-width: none;
+}
+.media::-webkit-scrollbar {
+  display: none;
+}
+.mediaBox {
+  position: relative;
+}
+.pager {
+  position: absolute;
+  top: calc(50% - 26px);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(40 40 42 / 0.86);
+  box-shadow:
+    0 0 0 0.5px rgb(255 255 255 / 0.22),
+    0 4px 16px rgb(0 0 0 / 0.35);
+  transition:
+    opacity 0.2s,
+    background 0.15s;
+}
+.pager:hover {
+  background: rgb(72 72 75 / 0.94);
+}
+.pager:active {
+  background: rgb(100 100 104 / 0.94);
+}
+.pager:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.pager svg {
+  width: 15px;
+  height: 15px;
+}
+.pagerBack {
+  left: -18px;
+}
+.pagerOn {
+  right: -18px;
+}
+.shot {
+  position: relative;
+  flex: none;
+  width: min(78cqi, 480px);
+  aspect-ratio: 16 / 10;
+  padding: 0 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+.shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.phones .shot {
+  width: 184px;
+  aspect-ratio: 1290 / 2796;
+  border-radius: 22px;
+}
+/* A video is a little wider than a phone's screen, and just as tall */
+.phones .clip {
+  width: auto;
+  height: calc(184px * 2796 / 1290);
+  aspect-ratio: 9 / 16;
+}
+.play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(20 20 22 / 0.62);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.35);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.play > * {
+  width: 22px;
+  height: 22px;
+  margin-left: 3px;
+}
+.clip:hover .play {
+  transform: scale(1.08);
+}
+.phones .placeIcon {
+  width: 84px;
+}
+.shot > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.project section {
+  margin-top: 18px;
+}
+.text {
+  max-width: 68ch;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.text p + p {
+  margin-top: 9px;
+}
+.text .link {
+  margin-left: 5px;
+}
+.info > div {
+  padding: 8px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.info dt {
+  color: var(--soft);
+}
+.info dd {
+  text-align: right;
+}
+
+.large {
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 24px;
+  background: rgb(8 4 6 / 0.86);
+}
+.large[open] {
+  display: grid;
+  place-items: center;
+}
+.large:focus-visible,
+.large video:focus-visible {
+  outline: 0 !important;
+}
+.large::backdrop {
+  background: none;
+}
+.large img,
+.large video {
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  border-radius: 12px;
+}
+.large button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(60 60 64 / 0.72);
+}
+.large button:disabled {
+  visibility: hidden;
+}
+.large [aria-label="Previous"],
+.large [aria-label="Next"] {
+  top: calc(50% - 22px);
+}
+.large [aria-label="Previous"] {
+  right: auto;
+  left: 16px;
+}
+
+/* ---------- What it does ---------- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 18px 32px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.features dt {
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.features dd {
+  color: var(--soft);
+}
+
+/* ---------- The pushup counter ---------- */
+.stage {
+  position: relative;
+  margin-top: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #f1ece9;
+  background: #17181d;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 300px;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.stage canvas:active {
+  cursor: grabbing;
+}
+.stage canvas:focus-visible {
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+.stage p {
+  position: absolute;
+  top: 14px;
+  pointer-events: none;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.reps {
+  left: 20px;
+}
+.reps strong {
+  font-size: 28px;
+  line-height: 1;
+}
+.reading {
+  right: 20px;
+  text-align: right;
+  color: rgb(241 236 233 / 0.8);
+}
+.reading span {
+  display: block;
+}
+.controls {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.controls .pill {
+  width: 76px;
+}
+.controls input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--blue);
+}
+.seconds {
+  min-width: 30px;
+  font-size: 12px;
+  text-align: right;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- The room that becomes a kitchen ---------- */
+.room {
+  aspect-ratio: 16 / 10;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.room img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- An order, the way it's said ---------- */
+.spoken {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.spoken p {
+  padding: 10px 16px;
+  border-radius: 18px 18px 18px 6px;
+  font-size: 15px;
+  line-height: 1.4;
+  background: var(--fill);
+}
+.turn {
+  color: var(--soft);
+}
+.spoken dl {
+  display: flex;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.spoken dl > div {
+  padding: 9px 15px;
+  white-space: nowrap;
+}
+.spoken dl > div + div {
+  border-left: 1px solid var(--line);
+}
+.spoken dt {
+  font-size: 11px;
+  color: var(--soft);
+}
+.spoken dd {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- The Nody Quest engine ---------- */
+.board {
+  position: relative;
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.15fr;
+  gap: 0 44px;
+  align-items: center;
+}
+.board svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.board path {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.5;
+}
+.board circle {
+  fill: var(--blue);
+}
+.box {
+  position: relative;
+  padding: 12px 14px 13px;
+  border-radius: 12px;
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.box h3 {
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.box li {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+.check {
+  display: grid;
+  gap: 7px;
+}
+.check h3 {
+  margin: 0;
+}
+.check select,
+.check input {
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 13px;
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.check option {
+  color: #111;
+}
+.ends {
+  display: grid;
+  gap: 12px;
+}
+.ends .box {
+  min-height: 108px;
+}
+.status {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--soft);
+}
+
+/* ---------- A narrow window ---------- */
+@container (max-width: 700px) {
+  .spoken {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .turn {
+    margin-left: 20px;
+    transform: rotate(90deg);
+  }
+  .board {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+@container (max-width: 560px) {
+  .page {
+    padding-inline: 20px;
+  }
+  .media {
+    margin-inline: -20px;
+    padding-inline: 20px;
+    scroll-padding-inline: 20px;
+  }
+  .pagerBack {
+    left: -12px;
+  }
+  .pagerOn {
+    right: -12px;
+  }
+  .headIcon {
+    width: 116px;
+  }
+  .big h2 {
+    font-size: 20px;
+  }
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .facts > div:nth-child(odd) {
+    border-left: 0;
+  }
+  .phones .shot {
+    width: 160px;
+  }
+  .phones .clip {
+    width: auto;
+    height: calc(160px * 2796 / 1290);
+  }
+}
+@media (max-width: 767px) {
+  .store :global(.side) {
+    display: none;
+  }
+  .store :global(.main > .toolbar) {
+    padding-left: 92px;
+  }
+  .tabs {
+    flex: none;
+    padding: 0 20px 10px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs button {
+    flex: none;
+    height: 34px;
+    padding: 0 13px;
+    border-radius: 17px;
+    font-size: 14px;
+    background: var(--fill);
+  }
+  .tabs [aria-current] {
+    color: #fff;
+    background: #0071eb;
+  }
+  .page {
+    padding-top: 6px;
+    padding-bottom: 96px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slides {
+    animation: none;
+  }
+  .card,
+  .play {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+}

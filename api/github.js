@@ -1,3 +1,4 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
 // My public GitHub activity, for the widget on the desktop. GitHub only gives this out with a key, so it's read
 // from the calendar on my public profile. If that ever changes, the widget keeps the last numbers in content.js.
 const CALENDAR = 'https://github.com/users/Tushit-exe/contributions';

@@ -1,3 +1,4 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
 /* Hero, menu, the short version and the contact form. */
 
 import { initHero } from './hero.js';
@@ -183,3 +184,6 @@ initHeader();
 initHurry();
 initWindowLinks(openWindow);
 initContact();
+
+// For whoever looks under the hood
+console.info('%cDesigned and built by Tushit Audi%c\n© 2026 tushitaudi.com. All rights reserved.', 'font: 700 15px system-ui; color: #e0232e', 'font: 12px system-ui');

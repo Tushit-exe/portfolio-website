@@ -1,0 +1,19 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
+.app-about .main { overflow: auto; }
+.app-about .toolbar { position: sticky; top: 0; z-index: 1; background: var(--win); }
+.app-about .card { padding: 0 32px 0; }
+.app-about .card-top { display: grid; justify-items: center; }
+.app-about .face { width: 96px; height: 96px; margin-bottom: 12px; font-size: 36px; }
+.app-about h1 { font-size: 24px; line-height: 36px; letter-spacing: .07px; font-weight: 700; }
+.app-about .card-top p { color: rgb(var(--ink) / .5); }
+.app-about .card-actions { display: flex; margin: 16px 0 24px; }
+.app-about .card-actions button { width: 68px; display: grid; justify-items: center; gap: 4px; font-size: 11px; line-height: 16.5px; letter-spacing: .0649px; color: var(--blue); border-radius: 10px; }
+.app-about .card-actions span:not(.sym) { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgb(var(--ink) / .05); }
+.dark .app-about .card-actions span:not(.sym) { background: rgb(255 255 255 / .1); }
+.app-about .card-actions button:hover span:not(.sym) { background: var(--pressed); }
+.app-about dl { padding-top: 12px; border-top: 1px solid var(--line); }
+.app-about dl div { display: flex; gap: 12px; line-height: 28px; }
+.app-about dl div:last-child { padding-top: 4px; line-height: 24px; }
+.app-about dt { width: 112px; flex: none; text-align: right; color: rgb(var(--ink) / .45); }
+.app-about dd { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.app-about dl div:last-child dd { color: rgb(var(--ink) / .8); }

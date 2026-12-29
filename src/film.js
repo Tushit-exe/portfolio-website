@@ -1,3 +1,4 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
 /* The film's pictures. Packed they're about 9 MB, unpacked over 1 GB, so only the ones around the picture on
    screen are kept unpacked, and a few further apart for fast scrolls. */
 

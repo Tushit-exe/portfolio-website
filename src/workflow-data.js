@@ -1,3 +1,4 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
 // Shared by the page and the server function, so both run exactly the same workflow.
 export const ORDERS = [
   { id: 1, name: 'Asha', city: 'Pune', amount: 2400 },

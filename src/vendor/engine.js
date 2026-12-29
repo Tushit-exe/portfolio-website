@@ -1,3 +1,4 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
 /* Nody Quest engine: runs a tiny workflow graph and checks the result. */
 (function () {
   'use strict';

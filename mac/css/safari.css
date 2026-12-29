@@ -1,0 +1,73 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
+/* Safari */
+
+.app-safari .main { container-type: inline-size; }
+.app-safari .side-button { gap: 6px; padding: 0 8px; }
+.app-safari .side-button .sym { width: 18px; height: 18px; }
+.app-safari .side-button .small { width: 10px; height: 10px; opacity: .7; }
+
+.app-safari .address { width: 100%; max-width: 480px; height: 36px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-radius: 18px; background: var(--quiet); box-shadow: inset 0 0 0 .5px rgb(var(--ink) / .08); }
+.app-safari .address:focus-within { box-shadow: 0 0 0 3px rgb(10 132 255 / .5); }
+.app-safari .address input { flex: 1; min-width: 0; height: 21px; font-size: 14px; letter-spacing: -.1498px; text-align: center; text-overflow: ellipsis; outline: 0; }
+.app-safari .address.is-empty input, .app-safari .address.is-typing input { text-align: left; }
+.app-safari .address-sign .sym { width: 12px; height: 12px; opacity: .5; }
+.app-safari .is-empty .address-sign .sym { width: 14px; height: 14px; }
+.app-safari .reload { flex: none; margin-top: -3.6px; }
+.app-safari .reload .sym { width: 12px; height: 12px; }
+
+.app-safari .tabs { flex: none; height: 36px; padding: 0 10px 8px; display: flex; gap: 4px; overflow: auto hidden; scrollbar-width: none; }
+.app-safari .tab { position: relative; flex: 1 0 110px; min-width: 0; height: 28px; border-radius: 14px; color: rgb(var(--ink) / .55); }
+.app-safari .tab:hover { background: rgb(var(--ink) / .05); }
+.app-safari .tab.is-current { background: rgb(var(--ink) / .07); color: var(--text); }
+.dark .app-safari .tab.is-current { background: rgb(255 255 255 / .12); }
+.app-safari .tab [role="tab"] { width: 100%; height: 100%; padding: 0 28px; border-radius: 14px; font-size: 12px; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; outline-offset: -2px; }
+.app-safari .tab.is-current [role="tab"] { font-weight: 500; }
+.app-safari .tab-close { position: absolute; left: 5px; top: 5px; width: 18px; height: 18px; border-radius: 9px; display: grid; place-items: center; opacity: 0; }
+.app-safari .tab-close::before { content: ''; position: absolute; inset: -5px; }
+.app-safari .tab-close .sym { width: 8px; height: 8px; }
+.app-safari .tab-close:hover { background: var(--pressed); }
+.app-safari .tab:hover .tab-close, .app-safari .tab-close:focus-visible { opacity: 1; }
+@media (hover: none) { .app-safari .tab.is-current .tab-close { opacity: 1; } }
+
+.app-safari .under { position: relative; flex: 1; min-height: 0; display: flex; }
+.app-safari .places { width: 224px; flex: none; padding: 8px 10px; border-right: 1px solid rgb(var(--ink) / .06); }
+.app-safari .places h2 { padding: 0 8px 4px; font-size: 11px; line-height: 16.5px; letter-spacing: .0649px; font-weight: 700; color: rgb(var(--ink) / .4); }
+.dark .app-safari .places h2 { color: rgb(255 255 255 / .35); }
+.app-safari .places button { width: 100%; height: 32px; padding: 0 8px; display: flex; align-items: center; gap: 8px; border-radius: 8px; text-align: left; }
+.app-safari .places button:hover, .app-safari .places button[aria-current] { background: var(--chosen); }
+.app-safari .places .sym { color: var(--blue); }
+
+.app-safari .stage { position: relative; flex: 1; min-width: 0; }
+.app-safari .cards, .app-safari .panel { position: absolute; inset: 0; }
+.app-safari .panel { visibility: hidden; }
+.app-safari .panel.is-current { visibility: visible; }
+.app-safari iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+
+.app-safari .start { height: 100%; padding: 40px 24px 24px; }
+.app-safari .start > div { max-width: 768px; margin: 0 auto; }
+.app-safari .start h1 { margin-bottom: 20px; font-size: 20px; line-height: 30px; letter-spacing: -.45px; font-weight: 700; }
+.app-safari .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 20px; }
+.app-safari .tiles button { display: grid; justify-items: center; align-content: start; gap: 8px; font-size: 11px; line-height: 16.5px; letter-spacing: .0649px; border-radius: 12px; }
+.app-safari .tile { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 16px; background: rgb(var(--ink) / .05); box-shadow: 0 1px 2px rgb(0 0 0 / .05); font-size: 24px; line-height: 36px; letter-spacing: .07px; font-weight: 600; text-transform: uppercase; }
+
+.dark .app-safari .tile { background: rgb(255 255 255 / .1); }
+
+.app-safari .message { height: 100%; padding: 24px; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; }
+.app-safari .message > .sym { width: 40px; height: 40px; margin-bottom: 6px; opacity: .35; }
+.app-safari .message h1 { font-size: 20px; letter-spacing: -.45px; font-weight: 700; overflow-wrap: anywhere; }
+.app-safari .message p { color: rgb(var(--ink) / .5); }
+.app-safari .message div { margin-top: 10px; display: flex; gap: 8px; }
+
+.app-safari .cards { padding: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); align-content: start; gap: 24px; background: #e8e6ea; }
+.dark .app-safari .cards { background: #211b20; }
+.app-safari .card { display: grid; align-content: start; gap: 8px; min-width: 0; outline: 0; }
+.app-safari .card-face { aspect-ratio: 4 / 3; display: grid; place-items: center; border-radius: 12px; background: #fff; box-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1); font-size: 36px; letter-spacing: .37px; font-weight: 600; }
+.dark .app-safari .card-face { background: #2f282e; }
+.app-safari .is-current .card-face, .app-safari .card:focus-visible .card-face { outline: 3px solid var(--blue); }
+.app-safari .card-name { font-size: 12px; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-safari .is-new .card-face { background: none !important; box-shadow: none; border: 2px dashed rgb(var(--ink) / .15); }
+.app-safari .is-new .sym { width: 24px; height: 24px; background: rgb(var(--ink) / .4); }
+
+.app-safari .panel.is-loading::after { content: ''; position: absolute; z-index: 1; left: 0; top: 0; width: 33.33%; height: 2px; background: var(--blue); animation: safari-loading 1.2s ease-in-out infinite; }
+@keyframes safari-loading { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+.app-safari .panel { overflow: hidden; }

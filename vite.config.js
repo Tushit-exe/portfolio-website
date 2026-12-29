@@ -36,12 +36,25 @@ const liveHeaders = Object.fromEntries(
   JSON.parse(readFileSync(new URL('./vercel.json', import.meta.url), 'utf8')).headers[0].headers.map((h) => [h.key, h.value]),
 );
 
+// Making the files small takes the comments out, so whose they are is written back in at the end
+const mark = '/*! © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */\n';
+const signed = {
+  name: 'signed',
+  enforce: 'post',
+  generateBundle(_, files) {
+    for (const file of Object.values(files)) {
+      if (file.type === 'chunk') file.code = mark + file.code;
+      else if (/\.(js|css)$/.test(file.fileName)) file.source = mark + file.source;
+    }
+  },
+};
+
 export default {
   // The page, and the desktop inside its laptop
-  build: { rollupOptions: { input: { main: 'index.html', ...(existsSync('os/index.html') && { os: 'os/index.html' }) } } },
+  build: { rollupOptions: { input: { main: 'index.html', mac: 'mac/index.html' } } },
   // Lets a phone on the same Wi-Fi open `npm run preview -- --host` by the computer's name
   preview: { allowedHosts: ['.local'], headers: liveHeaders },
-  plugins: [{
+  plugins: [signed, {
     name: 'local-api',
     configureServer: (server) => { server.middlewares.use(serveApi); },
     configurePreviewServer: (server) => { server.middlewares.use(serveApi); },

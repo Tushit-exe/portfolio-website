@@ -1,0 +1,25 @@
+/* © 2026 Tushit Audi, tushitaudi.com. All rights reserved. */
+/* Only Gains, in a window shaped like a phone */
+
+.app-only-gains { border-radius: 50px; background: #000; }
+.app-only-gains .win-body { inset: 9px; border-radius: 42px; flex-direction: column; background: #0b0d10; color: #fff; }
+.phone-bar { position: relative; flex: none; height: 42px; padding: 0 26px; display: flex; align-items: center; justify-content: flex-end; touch-action: none; }
+.phone-bar .toolbar-title { display: none; }
+.phone-island { position: absolute; left: 50%; top: 10px; width: 88px; height: 25px; margin-left: -44px; border-radius: 13px; background: #000; }
+.phone-battery { width: 27px; height: 14px; }
+.app-only-gains .lights { top: 24px; left: 31px; }
+.phone-glass { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.phone-glass iframe { display: block; border: 0; transform-origin: 0 0; background: #0b0d10; }
+
+.phone-wait { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #0b0d10; color: rgb(255 255 255 / .7); }
+.phone-wait .icon { width: 116px; height: 116px; }
+
+@media (max-width: 767px) {
+  .app-only-gains { border-radius: 26px; }
+  /* The app has buttons of its own along the bottom, so the dock's button gets a strip under them */
+  .app-only-gains .win-body { inset: 0; border-radius: inherit; padding-bottom: 62px; }
+  .phone-bar { height: 52px; padding: 0 12px 0 76px; justify-content: flex-start; }
+  .phone-bar .toolbar-title { display: block; }
+  .phone-island, .phone-battery { display: none; }
+  .app-only-gains .lights { top: 19px; left: 19px; }
+}
