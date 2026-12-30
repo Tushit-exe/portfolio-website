@@ -5,7 +5,9 @@
 .app-only-gains .win-body { flex-direction: column; background: #0b0d10; color: #fff; }
 .phone-bar { position: relative; flex: none; display: flex; align-items: center; touch-action: none; }
 .phone-glass { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-.phone-glass iframe { display: block; border: 0; transform-origin: 0 0; background: #0b0d10; }
+.phone-glass iframe { position: relative; display: block; border: 0; transform-origin: 0 0; color-scheme: light; /* or it's painted over before the app is there */ animation: phone-in .25s .75s backwards; }
+/* The app starts with a dark moment of its own. The icon stays over it. */
+@keyframes phone-in { from { opacity: 0; } }
 .phone-wait { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: #0b0d10; color: rgb(255 255 255 / .7); }
 .phone-wait .icon { width: 116px; height: 116px; }
 

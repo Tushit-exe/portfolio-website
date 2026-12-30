@@ -4,6 +4,7 @@
 import { h } from './kit.js';
 import { brightness, power, searching } from './system.js';
 import { open, windowLayer } from './windows.js';
+import { fetchAhead } from './apps/index.js';
 import * as desktop from './desktop.js';
 import * as dock from './dock.js';
 import * as menubar from './menubar.js';
@@ -43,3 +44,5 @@ if (window.parent !== window) {
   });
   window.parent.postMessage({ type: 'desktop-ready' }, location.origin);
 }
+
+if (document.readyState === 'complete') fetchAhead(); else window.addEventListener('load', fetchAhead, { once: true });

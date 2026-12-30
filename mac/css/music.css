@@ -7,3 +7,4 @@
 .app-music .music-wait { position: absolute; inset: 0; display: grid; place-items: center; color: rgb(var(--ink) / .5); }
 .app-music .music-link { height: 32px; padding: 0 14px; border-radius: 16px; display: flex; align-items: center; flex: none; font-weight: 600; color: #fff; background: #d6001c; }
 .app-music .music-link:hover { background: #b80018; }
+@media (max-width: 359px) { .app-music .toolbar-title { visibility: hidden; } } /* no room beside the button */

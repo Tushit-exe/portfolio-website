@@ -17,3 +17,4 @@
 .app-about dt { width: 112px; flex: none; text-align: right; color: rgb(var(--ink) / .45); }
 .app-about dd { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .app-about dl div:last-child dd { color: rgb(var(--ink) / .8); }
+@media (max-width: 767px) { .app-about dl { padding-bottom: 72px; } } /* clear of the dock's button */

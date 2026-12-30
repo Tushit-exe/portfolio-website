@@ -13,7 +13,7 @@ The home page is a scroll film that ends in a working Mac-style desktop. [The ab
 
 ## Projects
 
-- [Only Gains](https://only-gains-eight.vercel.app): Gym app. Live. A free gym app for lifting, food and cardio. It works with no signal, needs no account, and counts your pushups through the phone camera. He built it because the apps he used for workouts and food both had paid plans. Built with JavaScript, Supabase.
+- [Only Gains](https://onlygains.tushitaudi.com): Gym app. Live. A free gym app for lifting, food and cardio. It works with no signal, needs no account, and counts your pushups through the phone camera. He built it because the apps he used for workouts and food both had paid plans. Built with JavaScript, Supabase.
 - [Nody Quest](https://nodyquest.tushitaudi.com): Browser game. Live. A free browser game that teaches workflow automation from zero, with lessons, puzzles and an AI helper. You learn by building, and the game checks what you really made. Best on a laptop. Built with JavaScript.
 - [Swastik App](https://tushitaudi.com/about.html#swastik-app): Business app. In progress. One app for a big plywood business that used to run on Tally, WhatsApp and written notes. It keeps stock, orders, bills, payments and staff in one place, and takes orders in English, Hindi or Hinglish. The pictures show demo data. Built with React Native, Supabase, Gemini, n8n.
 - [Swastik Website](https://tushitaudi.com/about.html#swastik-website): Website. In progress. A website for a plywood, laminate and veneer dealer. An empty room turns into a finished kitchen as you scroll, and people can browse by room or material, compare boards and ask for a quote. Built with React, TypeScript.

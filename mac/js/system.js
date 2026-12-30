@@ -48,6 +48,6 @@ export function told(what, signal) {
 }
 
 /** Opens a page: in Safari if it lets itself be framed, otherwise in a new tab. */
-const framed = [/^nodyquest\.tushitaudi\.com$/, /^only-gains-eight\.vercel\.app$/, /^(www\.)?tushitaudi\.com$/];
+const framed = [/^nodyquest\.tushitaudi\.com$/, /^onlygains\.tushitaudi\.com$/, /^only-gains-eight\.vercel\.app$/, /^(www\.)?tushitaudi\.com$/];
 export const canFrame = (url) => { try { const u = new URL(url, location.href); return u.origin === location.origin || framed.some((f) => f.test(u.hostname)); } catch { return false; } };
 export const newTab = (url) => window.open(url, '_blank', 'noopener,noreferrer');

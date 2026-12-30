@@ -235,3 +235,4 @@ input:not([type="range"], [type="checkbox"], [type="radio"]):focus-visible, text
 
 /* The page sets this while the desktop is still small on the laptop */
 .is-far * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+@media (max-width: 359px) { .bar .bar-title { padding: 0 6px; } .bar .title-apple { padding: 0 10px; } }

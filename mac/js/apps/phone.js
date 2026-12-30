@@ -13,8 +13,9 @@ export function build(win) {
     sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads',
     on: { load: () => opening.remove() },
   });
+  // It lies behind the app, which covers it as soon as it has something to show
   const opening = h('div', { class: 'phone-wait', role: 'status' }, icon(win.app.icon), 'Opening…');
-  const glass = h('div', { class: 'phone-glass' }, frame, opening);
+  const glass = h('div', { class: 'phone-glass' }, opening, frame);
   const time = h('span', { class: 'phone-time' });
   win.body.append(
     h('div', { class: 'phone-bar', 'data-drag': true }, h('span', { class: 'toolbar-title', text: win.app.name }), h('i', { class: 'phone-island' }),

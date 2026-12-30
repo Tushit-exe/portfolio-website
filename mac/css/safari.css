@@ -71,3 +71,6 @@
 .app-safari .panel.is-loading::after { content: ''; position: absolute; z-index: 1; left: 0; top: 0; width: 33.33%; height: 2px; background: var(--blue); animation: safari-loading 1.2s ease-in-out infinite; }
 @keyframes safari-loading { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
 .app-safari .panel { overflow: hidden; }
+
+/* The smallest phones have no room for these two */
+@media (max-width: 359px) { .app-safari .side-pill, .app-safari .end-pill button:last-child { display: none; } }

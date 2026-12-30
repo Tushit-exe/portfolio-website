@@ -6,3 +6,4 @@
 .app-mail textarea { flex: 1; min-height: 0; padding: 16px; resize: none; font-size: 14px; line-height: 22.75px; letter-spacing: -.1498px; }
 .app-mail textarea::placeholder { color: rgb(var(--ink) / .3); }
 .app-mail .mail-foot { flex: none; padding: 8px 16px; border-top: 1px solid rgb(var(--ink) / .05); font-size: 11px; line-height: 16.5px; letter-spacing: .0649px; color: rgb(var(--ink) / .4); }
+@media (max-width: 767px) { .app-mail .mail-foot { padding-bottom: 68px; } } /* the dock's button lies here */
