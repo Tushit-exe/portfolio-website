@@ -270,6 +270,10 @@ p {
   visibility: visible;
 }
 
+/* At the desktop only hero.js moves the page. Without this, a website inside one of the apps hands the page every
+   scroll it can't use itself, and that takes people out of the Mac. */
+html.at-desktop { overflow: hidden; }
+
 /* The header is hidden while the desktop fills the window, so nothing keeps room for it. With that room, moving
    to a button near the top with Tab would scroll the page back into the film. */
 html:has(.desktop:not(.is-moving, .is-flat, [inert])) { scroll-padding-top: 0; }

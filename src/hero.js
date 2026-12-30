@@ -207,15 +207,32 @@ export function initHero(reducedMotion) {
 
   /* ---------- Never trap the scroll ---------- */
 
-  // A frame keeps the wheel and touches to itself. Hand them to the page, unless what's under the
-  // pointer can still scroll that way, or a finger is moving a window.
+  // A frame keeps the wheel and touches to itself. Hand them to the page when they come from the empty desktop, the
+  // menu bar or the dock. Over a window they stay in the window, also at its end, so nobody falls out of the Mac.
   let glide = 0; // the roll after a swipe
   window.addEventListener('touchstart', () => { cancelAnimationFrame(glide); follow.touch(); }, { passive: true });
   let turned = -Infinity; // the last turn of the wheel
   const turn = (e) => {
     turned = performance.now();
-    if (!e.ctrlKey) follow.wheel(turned, e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? vh : 1));
+    if (!e.ctrlKey) follow.wheel(turned, sizeOf(e));
   };
+  // The page stands still while someone is at the desktop (style.css). It still moves when it's told to, with by()
+  const root = document.documentElement;
+  const fills = () => part(goal, PUSH) === 1; // the desktop fills the window here, or will in a moment
+  const isHome = () => root.classList.contains('at-desktop');
+  const setHome = (on) => root.classList.toggle('at-desktop', on);
+  const by = (dy) => { stopTyping(); window.scrollBy({ top: dy, behavior: 'instant' }); };
+  const sizeOf = (e) => e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? vh : 1);
+  /** The keys that move a page up, which a page that stands still no longer does by itself */
+  const keyUp = (e) => {
+    if (!isHome() || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (frame.contentDocument?.querySelector('.win:not(.is-hidden)')) return; // no way out while a window is open
+    const far = { ArrowUp: 40, PageUp: vh * 0.9, Home: length + vh, ' ': e.shiftKey ? vh * 0.9 : 0 }[e.key];
+    if (!far || e.target.closest?.('input, textarea, button, a, select')) return;
+    e.preventDefault();
+    by(-far);
+  };
+  window.addEventListener('keydown', keyUp);
   frame.addEventListener('load', () => {
     const inside = frame.contentWindow;
     if (inside.desktopPicture) { inside.addEventListener('desktop-changed', photograph); photograph(); }
@@ -251,9 +268,8 @@ export function initHero(reducedMotion) {
     inside.addEventListener('focusin', (e) => { if (field(e) && !typing && now === 1) typing = { y: window.scrollY }; });
     inside.addEventListener('focusout', (e) => { if (field(e)) setTimeout(() => { if (!inside.document.activeElement?.matches('input, textarea')) stopTyping(); }); });
 
-    const by = (dy) => { stopTyping(); window.scrollBy({ top: dy, behavior: 'instant' }); };
-    // One push of the wheel belongs to whatever it began on, so a window that reaches its end stops there and
-    // the next push moves the page
+    const inWindow = (el) => Boolean(el.closest?.('.win, [role="dialog"], .scrolls'));
+    // One push of the wheel belongs to whatever it began on, so one that began in a window never moves the page
     let pushed = 0;
     let owner = '';
     let isHeld = false; // the mouse button is down: a window is being moved
@@ -264,19 +280,19 @@ export function initHero(reducedMotion) {
       pushed = time;
       return owner;
     };
-    window.addEventListener('wheel', (e) => push(e, () => 'page'), { passive: true });
+    window.addEventListener('wheel', (e) => { if (push(e, () => 'page') === 'page' && isHome() && !e.ctrlKey) by(sizeOf(e)); }, { passive: true });
     inside.addEventListener('wheel', turn, { passive: true });
     inside.addEventListener('wheel', (e) => {
       // Sideways belongs to the row of pictures under the pointer
       if (e.defaultPrevented || e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (isHeld) { e.preventDefault(); return; }
       const mine = own(e.target, e.deltaY);
-      if (push(e, () => (mine ? 'window' : 'page')) === 'window') {
+      if (push(e, () => (mine || inWindow(e.target) ? 'window' : 'page')) === 'window') {
         if (!mine) e.preventDefault();
         return;
       }
       e.preventDefault();
-      by(e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? vh : 1));
+      by(sizeOf(e));
     }, { passive: false });
 
     // Measured on the glass, because the frame itself moves and shrinks as the page scrolls
@@ -468,6 +484,7 @@ export function initHero(reducedMotion) {
       // Keys belong to the page again
       if (!arrived && document.activeElement === frame) frame.blur();
     }
+    if (arrived && fills() && !desktop.inert) setHome(true);
     if (arrived && entering) { entering = false; frame.focus({ preventScroll: true }); }
     desktop.classList.toggle('is-moving', !arrived);
     // The desktop leaves out its blur while it's small and moving, and takes it back once it has settled
@@ -601,6 +618,8 @@ export function initHero(reducedMotion) {
 
   function onScroll() {
     goal = typing ? 1 : still || length <= 0 ? 0 : clamp(window.scrollY / length);
+    if (still) setHome(window.scrollY >= root.scrollHeight - window.innerHeight - 1);
+    else if (!fills()) setHome(false);
     header.classList.toggle('is-solid', still && window.scrollY > track.offsetHeight - vh + 1); // with the film, only Safari's bounce gets there
     // Without the film the header would cover the top of the desktop, now the last thing on the page
     if (still) header.classList.toggle('is-away', window.scrollY > vh / 2);
@@ -615,7 +634,12 @@ export function initHero(reducedMotion) {
   if (goal) loadDesktop();
   window.addEventListener('wheel', turn, { passive: true });
   window.addEventListener('scroll', onScroll, { passive: true });
-  new ResizeObserver(() => { measure(); onScroll(); draw(); }).observe(hero); // at once, or the film blinks
+  new ResizeObserver(() => {
+    measure();
+    if (isHome() && !typing) window.scrollTo({ top: root.scrollHeight, behavior: 'instant' }); // a bigger window is no reason to leave
+    onScroll();
+    draw(); // at once, or the film blinks
+  }).observe(hero);
   document.fonts?.ready.then(() => { measure(); draw(); });
   return openWindow;
 }
