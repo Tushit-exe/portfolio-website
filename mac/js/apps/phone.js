@@ -11,7 +11,7 @@ export function build(win) {
   const frame = h('iframe', {
     src: win.app.url, title: win.app.name, referrerpolicy: 'strict-origin-when-cross-origin', allow: 'camera; fullscreen',
     sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads',
-    on: { load: () => opening.remove() },
+    on: { load: () => setTimeout(() => opening.remove(), 1200) }, // once the app has faded in (phone.css)
   });
   // It lies behind the app, which covers it as soon as it has something to show
   const opening = h('div', { class: 'phone-wait', role: 'status' }, icon(win.app.icon), 'Opening…');
